@@ -1,0 +1,914 @@
+[
+  {
+    "code": "NullPointerException / NullReferenceException",
+    "category": "Runtime",
+    "en_definition": "Thrown when an application attempts to access a method, field, or property on an object reference that currently points to null.",
+    "tr_root_cause": "Bellekte henüz örneği (instance) oluşturulmamış veya değeri null olan bir nesnenin özelliğine ya da metoduna erişilmeye çalışılması.",
+    "tr_solution": "• Nesneyi kullanmadan önce 'new' anahtar kelimesiyle başlatın.\n• Metot parametrelerinde ve API dönüşlerinde 'if (obj != null)' kontrolü ekleyin.\n• Java'da Optional, C#'ta null-conditional (?.) operatörünü kullanın.",
+    "code_example": "// Hatalı:\nString text = null;\nint len = text.length(); // NullPointerException\n\n// Doğru:\nint len = (text != null) ? text.length() : 0;"
+  },
+  {
+    "code": "ArrayIndexOutOfBoundsException / IndexOutOfRangeException",
+    "category": "Runtime",
+    "en_definition": "Thrown to indicate that an array or list has been accessed with an illegal index that is negative or greater than or equal to its size.",
+    "tr_root_cause": "Dizi veya liste boyutunu aşan bir indekse (örneğin 5 elemanlı dizide 5. indekse) veya negatif bir indekse erişilmeye çalışılması.",
+    "tr_solution": "• Döngü sınırlarını '<= array.length' yerine '< array.length' olarak düzenleyin.\n• Elemana erişmeden önce indeks aralığını kontrol edin.",
+    "code_example": "int[] nums = {10, 20, 30};\n// Hatalı: nums[3]\n// Doğru:  nums[nums.length - 1]"
+  },
+  {
+    "code": "StackOverflowError",
+    "category": "Runtime",
+    "en_definition": "Occurs when the call stack pointer exceeds the stack bound, almost always caused by deep or infinite recursion.",
+    "tr_root_cause": "Kendi kendini çağıran (recursive) bir metodun durma koşulunun (base case) eksik olması veya sonsuz döngüye girmesi sonucu çağrı yığınının dolması.",
+    "tr_solution": "• Özyinelemeli (recursive) fonksiyonlara mutlaka geçerli bir çıkış koşulu ekleyin.\n• Derin özyineleme yerine while/for döngüsü (iterative yaklaşım) kullanın.",
+    "code_example": "// Hatalı: Durma koşulu yok\nvoid loop() { loop(); }\n\n// Doğru:\nvoid countDown(int n) { if (n <= 0) return; countDown(n - 1); }"
+  },
+  {
+    "code": "OutOfMemoryError (OOM)",
+    "category": "Runtime",
+    "en_definition": "Thrown when the runtime environment cannot allocate an object because it is out of heap memory and no more memory can be made available by the garbage collector.",
+    "tr_root_cause": "Çok büyük dosyaların veya yüksek çözünürlüklü görsellerin tek seferde belleğe yüklenmesi ya da bellek sızıntısı (memory leak) oluşması.",
+    "tr_solution": "• Büyük dosyaları parça parça (stream/buffer) okuyun.\n• Kullanılmayan kaynakları, veritabanı bağlantılarını ve büyük listeleri serbest bırakın.",
+    "code_example": "// Büyük dosyayı tek seferde byte[] dizisine almak yerine:\ntry (BufferedReader br = new BufferedReader(new FileReader(\"data.txt\"))) {\n    String line;\n    while ((line = br.readLine()) != null) { /* işle */ }\n}"
+  },
+  {
+    "code": "ClassCastException / InvalidCastException",
+    "category": "Runtime",
+    "en_definition": "Thrown to indicate that the code has attempted to cast an object to a subclass or type of which it is not an instance.",
+    "tr_root_cause": "Aralarında kalıtım veya uyumluluk ilişkisi bulunmayan bir nesne türünün zorla başka bir türe dönüştürülmeye (casting) çalışılması.",
+    "tr_solution": "• Tür dönüşümü yapmadan önce 'instanceof' (Java) veya 'is' (C#) ile nesne tipini doğrulayın.\n• Koleksiyonlarda ham tip (raw type) yerine Generics (<String>, <Integer>) kullanın.",
+    "code_example": "Object obj = \"Merhaba\";\nif (obj instanceof Integer) {\n    Integer num = (Integer) obj;\n}"
+  },
+  {
+    "code": "NumberFormatException / FormatException",
+    "category": "Runtime",
+    "en_definition": "Thrown to indicate that the application has attempted to convert a string to one of the numeric types, but the string does not have the appropriate format.",
+    "tr_root_cause": "İçinde harf, boşluk veya geçersiz karakter barındıran bir metnin (String) int, double gibi sayısal bir tipe dönüştürülmeye çalışılması.",
+    "tr_solution": "• Dönüşüm öncesinde metni .trim() ile temizleyin ve boş olup olmadığını kontrol edin.\n• Integer.parseInt() veya Double.parseDouble() çağrılarını try-catch bloğu içine alın.",
+    "code_example": "try {\n    int age = Integer.parseInt(input.trim());\n} catch (NumberFormatException e) {\n    // Geçersiz sayı girişi uyarısı ver\n}"
+  },
+  {
+    "code": "ArithmeticException: / by zero",
+    "category": "Runtime",
+    "en_definition": "Thrown when an exceptional arithmetic condition has occurred, most commonly dividing an integer by zero.",
+    "tr_root_cause": "Tam sayı bölme işleminde bölen (payda) değerinin sıfır (0) olması.",
+    "tr_solution": "• Bölme işleminden önce bölen değişkeninin sıfıra eşit olup olmadığını kontrol edin.",
+    "code_example": "int result = (divisor != 0) ? (total / divisor) : 0;"
+  },
+  {
+    "code": "HTTP 400 Bad Request",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the server cannot or will not process the request due to something that is perceived to be a client error, such as malformed JSON or invalid parameters.",
+    "tr_root_cause": "İstemcinin gönderdiği JSON gövdesinin sözdizimi hatası içermesi, zorunlu parametrelerin eksik olması veya yanlış veri tipi gönderilmesi.",
+    "tr_solution": "• Gönderilen JSON formatını ve Content-Type: application/json başlığını kontrol edin.\n• API dokümantasyonundaki zorunlu alanların eksiksiz gönderildiğini doğrulayın.",
+    "code_example": "HTTP/1.1 400 Bad Request\n{\"message\": \"Invalid JSON payload or missing required field: email\"}"
+  },
+  {
+    "code": "HTTP 401 Unauthorized",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the client request has not been completed because it lacks valid authentication credentials for the requested resource.",
+    "tr_root_cause": "İstek başlığında (Header) kimlik doğrulama token'ının (JWT/Bearer Token) eksik olması, hatalı olması veya süresinin dolması.",
+    "tr_solution": "• Authorization: Bearer <token> başlığının isteğe eklendiğinden emin olun.\n• Süresi dolan oturum token'ını yenileyin (Refresh Token) veya tekrar giriş yapın.",
+    "code_example": "GET /api/profile HTTP/1.1\nAuthorization: Bearer eyJhbGciOiJIUzI1NiIs..."
+  },
+  {
+    "code": "HTTP 403 Forbidden",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the server understands the request and the user is authenticated, but refuses to authorize access to the resource.",
+    "tr_root_cause": "Kullanıcının kimliği doğrulanmış olsa bile (örneğin standart üye rolüyle) sadece yönetici (Admin) yetkisi gerektiren bir kaynağa erişmeye çalışması.",
+    "tr_solution": "• Kullanıcının rol ve erişim izinlerini (RBAC) kontrol edin.\n• Sunucu tarafındaki dosya veya klasör okuma izinlerini doğrulayın.",
+    "code_example": "HTTP/1.1 403 Forbidden\n{\"error\": \"Admin privileges required for this endpoint\"}"
+  },
+  {
+    "code": "HTTP 404 Not Found",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the server cannot find the requested resource, either due to a broken URL or a missing route endpoint.",
+    "tr_root_cause": "İstemcinin istek attığı URL adresinin yanlış yazılması, yönlendirme (routing) tanımının eksik olması veya ilgili kaynağın silinmesi.",
+    "tr_solution": "• İstek gönderilen URL yolunu ve büyük/küçük harf uyumunu kontrol edin.\n• Backend tarafında ilgili HTTP metodunun (GET, POST, PUT) tanımlı olduğunu doğrulayın.",
+    "code_example": "GET /api/v1/users/999 HTTP/1.1\nResponse: 404 Not Found"
+  },
+  {
+    "code": "HTTP 429 Too Many Requests",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates the user has sent too many requests in a given amount of time, triggering server rate limiting.",
+    "tr_root_cause": "Kısa süre içinde API'ye izin verilenden fazla istek gönderilmesi ve sunucunun hız sınırlama (Rate Limit) korumasına takılınması.",
+    "tr_solution": "• İstekler arasına bekleme süresi (backoff/delay) ekleyin.\n• Sunucudan dönen Retry-After başlığındaki saniye kadar bekleyip tekrar deneyin.",
+    "code_example": "HTTP/1.1 429 Too Many Requests\nRetry-After: 60"
+  },
+  {
+    "code": "HTTP 500 Internal Server Error",
+    "category": "Web / HTTP",
+    "en_definition": "A generic server-side status code indicating that the web server encountered an unexpected condition that prevented it from fulfilling the request.",
+    "tr_root_cause": "Sunucu tarafındaki backend kodunda yakalanmamış bir istisna, yanlış sunucu yapılandırması veya veritabanı bağlantı kopukluğu.",
+    "tr_solution": "• Sunucu hata günlüklerini (Server Logs) açarak hatanın fırlatıldığı satırı inceleyin.\n• Backend controller ve servis katmanlarına try-catch blokları ekleyin.",
+    "code_example": "HTTP/1.1 500 Internal Server Error\n{\"error\": \"Unexpected server failure\"}"
+  },
+  {
+    "code": "HTTP 502 Bad Gateway / 503 / 504",
+    "category": "Web / HTTP",
+    "en_definition": "Server-side gateway and availability errors indicating an invalid upstream response (502), temporary overload/maintenance (503), or upstream timeout (504).",
+    "tr_root_cause": "Ters vekil sunucunun (Nginx/Apache) arka plandaki uygulama servisinden yanıt alamaması, servisin çökmüş olması veya yanıt süresinin aşılması.",
+    "tr_solution": "• Arka plan uygulama servisinin (Node.js, Spring Boot, PHP-FPM vb.) ayakta olduğunu kontrol edin.\n• Uzun süren veritabanı sorgularını optimize ederek zaman aşımını önleyin.",
+    "code_example": "HTTP/1.1 502 Bad Gateway\nServer: nginx"
+  },
+  {
+    "code": "SQLSTATE[28000] Access Denied for User (1045)",
+    "category": "Database / SQL",
+    "en_definition": "Authentication failure triggered when the database management system rejects the provided username, password, or host privileges.",
+    "tr_root_cause": "Veritabanı bağlantı dizesindeki kullanıcı adı veya şifrenin hatalı girilmesi ya da kullanıcının bağlanılan IP adresinden erişim yetkisinin olmaması.",
+    "tr_solution": "• Konfigürasyon dosyasındaki DB_USER ve DB_PASSWORD bilgilerini doğrulayın.\n• SQL sunucusunda kullanıcıya ilgili host ('localhost' veya '%') için GRANT yetkisi verin.",
+    "code_example": "GRANT ALL PRIVILEGES ON app_db.* TO 'dev_user'@'localhost';"
+  },
+  {
+    "code": "SQLSyntaxErrorException (Error 1064)",
+    "category": "Database / SQL",
+    "en_definition": "Raised when an SQL statement contains invalid syntax, misspelled keywords, unclosed quotes, or reserved words used as identifiers.",
+    "tr_root_cause": "SQL sorgusunda yazım hatası yapılması (örneğin 'SELCT'), tek tırnak işaretinin kapatılmaması veya SQL'e ayrılmış özel bir kelimenin tablo/sütun adı olarak kullanılması.",
+    "tr_solution": "• Hata mesajındaki 'near ... at line 1' ifadesinin hemen öncesindeki kelimeyi ve tırnak işaretlerini kontrol edin.\n• String birleştirme yerine parametreli sorgu (PreparedStatement) kullanın.",
+    "code_example": "// Doğru (PreparedStatement):\nPreparedStatement ps = conn.prepareStatement(\"INSERT INTO ogrenci (ad, soyad) VALUES (?, ?)\");\nps.setString(1, ad);\nps.setString(2, soyad);"
+  },
+  {
+    "code": "Duplicate Entry for Key PRIMARY (Error 1062)",
+    "category": "Database / SQL",
+    "en_definition": "Integrity constraint violation thrown when attempting to insert or update a record with a duplicate value in a PRIMARY KEY or UNIQUE column.",
+    "tr_root_cause": "Birincil anahtar (PRIMARY KEY) veya benzersiz (UNIQUE) olarak tanımlanmış bir sütuna tabloda zaten var olan bir değerin tekrar eklenmeye çalışılması.",
+    "tr_solution": "• Kayıt eklemeden önce aynı anahtar değerin tabloda olup olmadığını SELECT ile kontrol edin.\n• Otomatik artan ID sütunlarını manuel göndermek yerine AUTO_INCREMENT bırakın.",
+    "code_example": "INSERT INTO users (email, name) VALUES ('ali@mail.com', 'Ali')\nON DUPLICATE KEY UPDATE name = 'Ali';"
+  },
+  {
+    "code": "Foreign Key Constraint Fails (Error 1452 / 1005)",
+    "category": "Database / SQL",
+    "en_definition": "Occurs when inserting a child record referencing a non-existent parent key, or when creating a foreign key with mismatched column types.",
+    "tr_root_cause": "İlişkili tabloda karşılığı bulunmayan bir yabancı anahtar (Foreign Key) değeri eklenmeye çalışılması veya iki tablodaki sütun veri tiplerinin uyuşmaması.",
+    "tr_solution": "• Önce ana tabloya (parent) kaydı ekleyin, ardından alt tabloya (child) ilişkili kaydı girin.\n• İki tablodaki sütunların veri tiplerinin ve boyutlarının (örneğin INT ve VARCHAR(11)) birebir aynı olduğundan emin olun.",
+    "code_example": "ALTER TABLE notlar ADD CONSTRAINT fk_ogrenci\nFOREIGN KEY (ogrenci_tc) REFERENCES ogrenciler(tc);"
+  },
+  {
+    "code": "Unknown Database (Error 1049)",
+    "category": "Database / SQL",
+    "en_definition": "Triggered when the client specifies a database name in the connection URL that does not exist on the target database server.",
+    "tr_root_cause": "Bağlantı adresinde (Connection URL) belirtilen veritabanı adının yanlış yazılması veya sunucuda henüz oluşturulmamış olması.",
+    "tr_solution": "• phpMyAdmin veya veritabanı istemcisinden veritabanı adının harf uyumunu kontrol edin.\n• Veritabanı yoksa CREATE DATABASE komutuyla oluşturun.",
+    "code_example": "CREATE DATABASE IF NOT EXISTS okul_db CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;"
+  },
+  {
+    "code": "Table Doesn't Exist (Error 1146)",
+    "category": "Database / SQL",
+    "en_definition": "Indicates that the SQL query references a table name that cannot be found in the currently selected database schema.",
+    "tr_root_cause": "Sorguda tablo adının yanlış yazılması, yanlış veritabanına bağlanılması veya tablo oluşturma (migration) betiğinin çalıştırılmamış olması.",
+    "tr_solution": "• SHOW TABLES; komutuyla mevcut tablo isimlerini listeleyin.\n• Linux sunucularda tablo adlarının büyük/küçük harf duyarlı olduğunu unutmayın.",
+    "code_example": "SHOW TABLES FROM okul_db;"
+  },
+  {
+    "code": "No Suitable Driver Found / Communications Link Failure",
+    "category": "Database / SQL",
+    "en_definition": "Occurs when the JDBC URL format is malformed, the database driver JAR is missing from the classpath, or the database service is stopped.",
+    "tr_root_cause": "JDBC bağlantı adresinde iki nokta üst üste gibi bir karakterin eksik olması (örn. jdbc:mysql//...), MySQL Connector JAR dosyasının projeye eklenmemesi veya MySQL servisinin kapalı olması.",
+    "tr_solution": "• Bağlantı URL'sinin 'jdbc:mysql://localhost:3306/veritabani' biçiminde olduğundan emin olun.\n• XAMPP/MySQL servisinin çalıştığını ve mysql-connector-j kütüphanesinin projeye eklendiğini doğrulayın.",
+    "code_example": "String url = \"jdbc:mysql://localhost:3306/okul_db?useSSL=false&serverTimezone=UTC\";\nConnection conn = DriverManager.getConnection(url, \"root\", \"\");"
+  },
+  {
+    "code": "ERR_CONNECTION_REFUSED",
+    "category": "Network",
+    "en_definition": "Occurs when the target machine actively rejects the network connection attempt, typically because no service is listening on the specified port.",
+    "tr_root_cause": "Bağlanılmak istenen sunucu veya yerel servisin (localhost) kapalı olması, yanlış port numarası girilmesi ya da güvenlik duvarı engeli.",
+    "tr_solution": "• Yerel sunucunun (Apache, Node.js, Spring Boot vb.) çalıştığından emin olun.\n• İstemci tarafındaki port numarası ile sunucunun dinlediği portun eşleştiğini kontrol edin.",
+    "code_example": "curl: (7) Failed to connect to localhost port 8080: Connection refused"
+  },
+  {
+    "code": "ERR_CONNECTION_TIMED_OUT / SocketTimeoutException",
+    "category": "Network",
+    "en_definition": "Occurs when a network request or socket read operation does not receive a response within the configured timeout period.",
+    "tr_root_cause": "Hedef sunucunun aşırı yoğun olması, ağ bağlantısının kopması veya güvenlik duvarının paketleri sessizce düşürmesi.",
+    "tr_solution": "• Sunucu IP adresinin ve portunun ağ üzerinden erişilebilir (ping/telnet) olduğunu test edin.\n• İstemci tarafında bağlantı zaman aşımı (connect/read timeout) sürelerini makul seviyeye artırın.",
+    "code_example": "URLConnection conn = url.openConnection();\nconn.setConnectTimeout(10000);\nconn.setReadTimeout(10000);"
+  },
+  {
+    "code": "DNS_PROBE_FINISHED_NXDOMAIN / UnknownHostException",
+    "category": "Network",
+    "en_definition": "Indicates that the Domain Name System (DNS) could not resolve the requested domain name into an IP address.",
+    "tr_root_cause": "Alan adının (domain) yanlış yazılması, internet bağlantısının olmaması veya DNS sunucusunun alan adını çözümleyememesi.",
+    "tr_solution": "• URL içindeki alan adını yazım hatalarına karşı kontrol edin.\n• Cihazın internet bağlantısını ve DNS ayarlarını doğrulayın.",
+    "code_example": "// Hatalı: https://api.ornek-sirket-yanlis.com/data\n// Doğru:  https://api.orneksirket.com/data"
+  },
+  {
+    "code": "ERR_CERT_AUTHORITY_INVALID / SSLHandshakeException",
+    "category": "Network",
+    "en_definition": "Occurs when the client cannot verify the TLS/SSL security certificate presented by the server due to expiration, domain mismatch, or an untrusted issuer.",
+    "tr_root_cause": "HTTPS sunucusunun SSL sertifikasının süresinin dolması, sertifikanın alan adıyla eşleşmemesi veya kendinden imzalı (self-signed) olması.",
+    "tr_solution": "• Sunucu SSL sertifikasının geçerlilik tarihini yenileyin.\n• Cihazın sistem tarih ve saatinin doğru ayarlandığından emin olun.",
+    "code_example": "openssl s_client -connect example.com:443"
+  },
+  {
+    "code": "EADDRINUSE: Address Already in Use",
+    "category": "Network",
+    "en_definition": "Thrown when a server process attempts to bind to a network port that is already occupied by another running application.",
+    "tr_root_cause": "Başlatılmak istenen sunucu portunun (örneğin 3000 veya 8080) halihazırda başka bir açık uygulama veya eski bir arka plan süreci tarafından kullanılması.",
+    "tr_solution": "• İlgili portu kullanan işlemi sonlandırın veya uygulamanızı farklı bir port numarasından başlatın.",
+    "code_example": "// Windows'ta portu kullanan PID'yi bulma:\nnetstat -ano | findstr :8080"
+  },
+  {
+    "code": "CORS Policy: No 'Access-Control-Allow-Origin'",
+    "category": "Network",
+    "en_definition": "Browser security error triggered when a web frontend requests a resource from a different origin (domain/port) without explicit server permission headers.",
+    "tr_root_cause": "Farklı port veya alan adında çalışan ön yüzün (Frontend) yaptığı isteğe arka plan sunucusunun (Backend) CORS izin başlığı döndürmemesi.",
+    "tr_solution": "• Backend sunucusunda Access-Control-Allow-Origin yanıt başlığını yapılandırın.\n• Geliştirme ortamında frontend kaynak adresine izin verin.",
+    "code_example": "Access-Control-Allow-Origin: http://localhost:5173\nAccess-Control-Allow-Methods: GET, POST, PUT, DELETE"
+  },
+  {
+    "code": "ERR_INTERNET_DISCONNECTED / Network Unreachable",
+    "category": "Network",
+    "en_definition": "Indicates that the device has no active network interface or route available to reach external networks.",
+    "tr_root_cause": "Cihazın Wi-Fi/mobil veri bağlantısının kapalı olması, uçak modunun açık kalması veya AndroidManifest.xml içinde INTERNET izninin eksik olması.",
+    "tr_solution": "• Cihazın ağ bağlantısını kontrol edin.\n• Android uygulamalarında AndroidManifest.xml dosyasına INTERNET iznini ekleyin.",
+    "code_example": "<uses-permission android:name=\"android.permission.INTERNET\" />"
+  },
+  {
+    "code": "SyntaxError: Unexpected Token",
+    "category": "Syntax & Build",
+    "en_definition": "Raised by the parser when the source code or JSON violates the grammatical rules of the language, such as missing brackets, commas, or semicolons.",
+    "tr_root_cause": "Kod veya JSON yazımı sırasında süslü parantez, noktalı virgül, virgül veya tırnak işaretinin eksik ya da fazla bırakılması.",
+    "tr_solution": "• Hata mesajında belirtilen satır numarasını ve bir önceki satırı kontrol edin.\n• IDE'nin parantez eşleştirme ve otomatik kod biçimlendirme özelliğini kullanın.",
+    "code_example": "// Hatalı: if (x > 5 { System.out.println(x); }\n// Doğru:  if (x > 5) { System.out.println(x); }"
+  },
+  {
+    "code": "Cannot Find Symbol / Unresolved Reference",
+    "category": "Syntax & Build",
+    "en_definition": "Compile-time error indicating that the compiler cannot recognize a variable, method, class, or package identifier used in the code.",
+    "tr_root_cause": "Değişken veya metot adının yanlış yazılması, ilgili sınıfın 'import' edilmemesi ya da değişkenin tanımlandığı kapsam (scope) dışından erişilmesi.",
+    "tr_solution": "• Değişken ve metot isimlerinin büyük/küçük harf uyumunu kontrol edin.\n• Eksik sınıf paketlerini dosya başına import edin.",
+    "code_example": "import java.util.ArrayList; // Eksikse 'Cannot find symbol: class ArrayList' hatası verir"
+  },
+  {
+    "code": "TypeError: Cannot Read Properties of Undefined",
+    "category": "Syntax & Build",
+    "en_definition": "JavaScript runtime error thrown when attempting to access a property or call a method on a variable whose value is undefined or null.",
+    "tr_root_cause": "Henüz değer atanmamış, API'den gelmemiş veya yanlış isimle çağrılan bir JavaScript nesnesinin alt özelliğine erişilmeye çalışılması.",
+    "tr_solution": "• Nesne özelliklerine erişirken optional chaining (?.) operatörünü kullanın.\n• API verisi yüklenmeden DOM veya veri işleme kodunu çalıştırmayın.",
+    "code_example": "// Hatalı: console.log(user.profile.avatar);\n// Doğru:  console.log(user?.profile?.avatar);"
+  },
+  {
+    "code": "ReferenceError: Variable is Not Defined",
+    "category": "Syntax & Build",
+    "en_definition": "Thrown in JavaScript when code references a variable that has not been declared in the current or outer lexical scope.",
+    "tr_root_cause": "let, const veya var ile tanımlanmamış bir değişkenin kullanılması ya da blok ({ }) içinde tanımlanan değişkene dışarıdan erişilmesi.",
+    "tr_solution": "• Kullanmadan önce değişkeni uygun kapsamda const veya let ile tanımlayın.\n• Script dosyalarının HTML içinde doğru sırayla yüklendiğinden emin olun.",
+    "code_example": "const totalScore = 100;\nconsole.log(totalScore);"
+  },
+  {
+    "code": "ClassNotFoundException / NoClassDefFoundError",
+    "category": "Syntax & Build",
+    "en_definition": "Occurs when the Java Virtual Machine tries to load a class by name at runtime, or relies on a class present at compile time, but cannot find it in the classpath.",
+    "tr_root_cause": "Gerekli bir kütüphane (.jar veya Gradle bağımlılığı) dosyasının derleme çıktısına dahil edilmemesi veya sınıf yolunun yanlış verilmesi.",
+    "tr_solution": "• build.gradle veya proje kütüphanelerinde ilgili bağımlılığın eklendiğini doğrulayın.\n• Projeyi Clean & Rebuild yaparak yeniden derleyin.",
+    "code_example": "// Gradle bağımlılığı eklendikten sonra 'Sync Now' çalıştırın"
+  },
+  {
+    "code": "IndentationError: Unexpected Indent",
+    "category": "Syntax & Build",
+    "en_definition": "Compile-time error in indentation-sensitive languages like Python when code blocks do not have consistent leading whitespace.",
+    "tr_root_cause": "Kod bloklarında boşluk (Space) ve sekme (Tab) karakterlerinin karışık kullanılması veya gereksiz girinti bırakılması.",
+    "tr_solution": "• Tüm proje boyunca standart olarak 4 boşluk (Space) girintileme kullanın.\n• IDE ayarlarından Tab tuşunu otomatik 4 boşluğa çevirin.",
+    "code_example": "def greet(name):\n    print(\"Merhaba\", name)  # 4 boşluk girinti"
+  },
+  {
+    "code": "Missing Return Statement",
+    "category": "Syntax & Build",
+    "en_definition": "Compile-time error thrown when a non-void method does not return a value across all possible execution paths.",
+    "tr_root_cause": "Geri dönüş tipi (int, String, boolean vb.) belirtilmiş bir metodun içinde return ifadesinin unutulması veya sadece if bloğunun içinde kalması.",
+    "tr_solution": "• Metodun tüm koşullu dallarında (if-else) veya en sonunda mutlaka uygun tipte bir değer döndürün.",
+    "code_example": "public String checkStatus(int score) {\n    if (score >= 50) return \"Geçti\";\n    return \"Kaldı\";\n}"
+  },
+  {
+    "code": "NetworkOnMainThreadException",
+    "category": "Android & Git",
+    "en_definition": "Thrown when an Android application attempts to perform a networking operation on its main UI thread.",
+    "tr_root_cause": "Android arayüzünün donmasını (ANR) önlemek amacıyla ana iş parçacığında (Main Thread) ağ isteği yapılmasının sistem tarafından engellenmesi.",
+    "tr_solution": "• Ağ işlemlerini ExecutorService, arka plan Thread'i veya Retrofit/Volley asenkron çağrılarıyla yürütün.\n• Arayüz güncellemelerini runOnUiThread() içinde yapın.",
+    "code_example": "Executors.newSingleThreadExecutor().execute(() -> {\n    // Ağ isteğini burada çalıştır\n    runOnUiThread(() -> { /* UI güncelle */ });\n});"
+  },
+  {
+    "code": "ActivityNotFoundException",
+    "category": "Android & Git",
+    "en_definition": "Thrown when a call to startActivity() fails because the target Activity is not declared in AndroidManifest.xml or no app can handle the Intent.",
+    "tr_root_cause": "Geçiş yapılmak istenen Activity sınıfının AndroidManifest.xml dosyasına kaydedilmemiş olması veya cihazda ilgili Intent'i açacak uygulama bulunmaması.",
+    "tr_solution": "• Oluşturduğunuz her yeni Activity'nin AndroidManifest.xml içinde <activity> etiketiyle tanımlandığını kontrol edin.\n• Dış uygulama açarken intent.resolveActivity(getPackageManager()) kontrolü yapın.",
+    "code_example": "<activity android:name=\".DetailActivity\" android:exported=\"false\" />"
+  },
+  {
+    "code": "InflateException: Binary XML File Line Error",
+    "category": "Android & Git",
+    "en_definition": "Thrown when Android fails to parse and inflate a layout XML file into View objects at runtime.",
+    "tr_root_cause": "XML layout dosyasında yanlış bileşen adı yazılması, eksik bağımlılık (örneğin CardView/RecyclerView) veya bulunamayan bir görsel/renk kaynağına atıf yapılması.",
+    "tr_solution": "• Hata günlüğündeki (Logcat) 'Caused by:' satırını okuyarak hatalı XML satır numarasını bulun.\n• Kullanılan UI kütüphanelerinin build.gradle dosyasında ekli olduğundan emin olun.",
+    "code_example": "// Logcat'te 'Caused by:' satırı gerçek XML hatasını gösterir"
+  },
+  {
+    "code": "ANR (Application Not Responding)",
+    "category": "Android & Git",
+    "en_definition": "Triggered by Android when the UI thread of an application is blocked for more than 5 seconds and cannot process user input.",
+    "tr_root_cause": "Ana iş parçacığında (Main Thread) uzun süren veritabanı sorgusu, dosya okuma veya ağır döngü çalıştırılarak ekranın kilitlenmesi.",
+    "tr_solution": "• Ağır veri ve dosya işlemlerini arka plan iş parçacığına (ExecutorService) taşıyın.\n• Ana iş parçacığını yalnızca arayüz çizimi için kullanın.",
+    "code_example": "Executors.newSingleThreadExecutor().execute(() -> {\n    // Uzun süren işlemi arka planda çalıştır\n});"
+  },
+  {
+    "code": "CONFLICT (content): Merge Conflict in File",
+    "category": "Android & Git",
+    "en_definition": "Occurs during a Git merge or pull when two branches have modified the same lines of a file and Git cannot automatically reconcile the changes.",
+    "tr_root_cause": "İki farklı dalda (branch) veya iki geliştirici tarafından aynı dosyanın aynı satırlarının değiştirilip birleştirilmeye çalışılması.",
+    "tr_solution": "• Dosyadaki <<<<<<< HEAD, ======= ve >>>>>>> işaretlerini açıp kalması gereken doğru kodu seçin.\n• Çakışma işaretlerini temizledikten sonra git add ve git commit komutlarıyla birleştirmeyi tamamlayın.",
+    "code_example": "git status\n# Çakışan dosyayı düzenledikten sonra:\ngit add .\ngit commit -m \"Resolve merge conflict\""
+  },
+  {
+    "code": "error: failed to push some refs (non-fast-forward)",
+    "category": "Android & Git",
+    "en_definition": "Git rejects a push because the remote repository contains new commits that are not present in your local branch.",
+    "tr_root_cause": "Uzak depoda (GitHub/GitLab) sizin yerel bilgisayarınızda olmayan güncel commit'lerin bulunması.",
+    "tr_solution": "• Önce 'git pull --rebase' komutuyla uzak depodaki değişiklikleri yerel dalınıza çekin.\n• Ardından 'git push' komutuyla kendi değişikliklerinizi gönderin.",
+    "code_example": "git pull --rebase origin main\ngit push origin main"
+  },
+  {
+    "code": "You are in 'detached HEAD' state",
+    "category": "Android & Git",
+    "en_definition": "Git warning indicating that HEAD points directly to a specific commit hash rather than a named branch, risking orphaned commits.",
+    "tr_root_cause": "Bir dal (branch) adı yerine doğrudan eski bir commit kimliğine (git checkout <commit-hash>) geçiş yapılması.",
+    "tr_solution": "• Yaptığınız değişiklikleri korumak için yeni bir dal oluşturun (git checkout -b yeni-dal) veya ana dala (git checkout main) geri dönün.",
+    "code_example": "git checkout -b fix-branch\n# veya ana dala dönmek için:\ngit checkout main"
+  },
+  {
+    "code": "ConcurrentModificationException",
+    "category": "Runtime",
+    "en_definition": "Thrown when an object is modified concurrently while being iterated over, without using the iterator's own safe removal methods.",
+    "tr_root_cause": "Bir liste veya koleksiyon üzerinde for-each döngüsüyle gezinirken aynı anda doğrudan list.remove() veya list.add() ile eleman silinip eklenmesi.",
+    "tr_solution": "• Döngü içinde eleman silmek için Iterator.remove() metodunu kullanın.\n• Java 8+ sürümlerinde list.removeIf(kosul) metodunu tercih edin.",
+    "code_example": "// Hatalı:\nfor (String s : list) { if (s.isEmpty()) list.remove(s); }\n\n// Doğru:\nlist.removeIf(String::isEmpty);"
+  },
+  {
+    "code": "IllegalArgumentException / ArgumentException",
+    "category": "Runtime",
+    "en_definition": "Thrown to indicate that a method has been passed an illegal or inappropriate argument value.",
+    "tr_root_cause": "Bir metoda beklenen sınırların veya kuralların dışında (örneğin negatif yaş, boş ID veya geçersiz format) parametre gönderilmesi.",
+    "tr_solution": "• Metot çağrısı öncesinde gönderilen parametrelerin geçerliliğini doğrulayın.\n• Kendi metotlarınızda sınır kontrollerini açık hata mesajlarıyla tanımlayın.",
+    "code_example": "public void setAge(int age) {\n    if (age < 0) throw new IllegalArgumentException(\"Yaş negatif olamaz\");\n    this.age = age;\n}"
+  },
+  {
+    "code": "IllegalStateException / InvalidOperationException",
+    "category": "Runtime",
+    "en_definition": "Signals that a method has been invoked at an illegal or inappropriate time given the current state of the object.",
+    "tr_root_cause": "Nesnenin mevcut yaşam döngüsü durumu uygun değilken (örneğin kapatılmış bir veritabanı bağlantısı veya başlatılmamış bir servis üzerinde) işlem yapılmaya çalışılması.",
+    "tr_solution": "• İşlem yapmadan önce nesnenin açık veya hazır durumda (isOpen / isInitialized) olduğunu kontrol edin.",
+    "code_example": "if (connection == null || connection.isClosed()) {\n    throw new IllegalStateException(\"Veritabanı bağlantısı kapalı\");\n}"
+  },
+  {
+    "code": "FileNotFoundException",
+    "category": "Runtime",
+    "en_definition": "Signals that an attempt to open the file denoted by a specified pathname has failed because the file does not exist or is inaccessible.",
+    "tr_root_cause": "Okunmak istenen dosya yolunun yanlış yazılması, dosyanın silinmiş olması veya uygulamanın ilgili klasöre okuma izninin bulunmaması.",
+    "tr_solution": "• Dosya adını, uzantısını ve göreli/mutlak (relative/absolute) dosya yolunu kontrol edin.\n• İşlem öncesinde file.exists() kontrolü ekleyin.",
+    "code_example": "File file = new File(\"config.json\");\nif (file.exists()) {\n    // Dosyayı oku\n}"
+  },
+  {
+    "code": "IOException",
+    "category": "Runtime",
+    "en_definition": "Signals that a general Input/Output exception has occurred during file reading, writing, or stream communication.",
+    "tr_root_cause": "Disk doluluğu, dosya okuma sırasında bağlantının kopması, diskin çıkarılması veya akışın (stream) beklenmedik şekilde kapanması.",
+    "tr_solution": "• Tüm dosya ve ağ akışı işlemlerini try-with-resources bloğu içinde yönetin.\n• Akışları işiniz bittiğinde mutlaka kapatın.",
+    "code_example": "try (FileInputStream fis = new FileInputStream(\"data.bin\")) {\n    int data = fis.read();\n} catch (IOException e) {\n    e.printStackTrace();\n}"
+  },
+  {
+    "code": "UnsupportedOperationException / NotImplementedException",
+    "category": "Runtime",
+    "en_definition": "Thrown to indicate that the requested operation or method is not supported by the target object or has not yet been implemented.",
+    "tr_root_cause": "Değiştirilemez (immutable) bir listeye eleman eklenmeye çalışılması veya henüz gövdesi yazılmamış bir arayüz metodunun çağrılması.",
+    "tr_solution": "• Arrays.asList() veya List.of() ile oluşturulan sabit listeleri değiştirmek için yeni bir new ArrayList<>(list) kopyası oluşturun.",
+    "code_example": "List<String> fixed = List.of(\"A\", \"B\");\nList<String> modifiable = new ArrayList<>(fixed);\nmodifiable.add(\"C\");"
+  },
+  {
+    "code": "SecurityException / UnauthorizedAccessException",
+    "category": "Runtime",
+    "en_definition": "Thrown by the security manager or operating system to indicate a security or permission violation.",
+    "tr_root_cause": "Kullanıcı izni alınmadan kamera, konum, depolama alanı veya yönetici yetkisi gerektiren sistem kaynaklarına erişilmeye çalışılması.",
+    "tr_solution": "• AndroidManifest.xml içinde izni tanımlayın ve çalışma zamanında (Runtime Permission) kullanıcıdan açık onay isteyin.",
+    "code_example": "if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)\n        != PackageManager.PERMISSION_GRANTED) {\n    ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA}, 101);\n}"
+  },
+  {
+    "code": "TimeoutException",
+    "category": "Runtime",
+    "en_definition": "Exception thrown when a blocking operation times out before completing its task.",
+    "tr_root_cause": "Asenkron bir görevin, veritabanı kilidinin veya dış servis çağrısının belirlenen maksimum bekleme süresi içinde tamamlanamaması.",
+    "tr_solution": "• Zaman aşımı süresini makul bir değere çıkarın ve TimeoutException yakalandığında kullanıcıya yeniden deneme seçeneği sunun.",
+    "code_example": "try {\n    String result = future.get(5, TimeUnit.SECONDS);\n} catch (TimeoutException e) {\n    future.cancel(true);\n}"
+  },
+  {
+    "code": "HTTP 301 Moved Permanently / 302 Found",
+    "category": "Web / HTTP",
+    "en_definition": "Redirection status codes indicating that the requested resource has been permanently (301) or temporarily (302) moved to a new URI.",
+    "tr_root_cause": "İstek atılan sayfanın veya API adresinin kalıcı/geçici olarak başka bir URL'ye yönlendirilmesi (örneğin HTTP'den HTTPS'e zorunlu geçiş).",
+    "tr_solution": "• İstemci kodunda doğrudan güncel hedef URL'yi kullanın.\n• HTTP istemcisinde otomatik yönlendirme takibini (followRedirects) etkinleştirin.",
+    "code_example": "HTTP/1.1 301 Moved Permanently\nLocation: https://example.com/api/v2/users"
+  },
+  {
+    "code": "HTTP 405 Method Not Allowed",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the server recognizes the request method, but the target resource does not support that specific HTTP verb.",
+    "tr_root_cause": "Yalnızca POST isteği kabul eden bir API uç noktasına GET isteği gönderilmesi veya tam tersi durumun oluşması.",
+    "tr_solution": "• İstemcinin gönderdiği HTTP metodunun (GET, POST, PUT, DELETE) sunucu tarafındaki route tanımıyla eşleştiğini doğrulayın.",
+    "code_example": "HTTP/1.1 405 Method Not Allowed\nAllow: POST, PUT"
+  },
+  {
+    "code": "HTTP 408 Request Timeout",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the server would like to shut down an unused connection because the client did not send a complete request in time.",
+    "tr_root_cause": "İstemcinin yavaş internet bağlantısı nedeniyle istek gövdesini sunucunun beklediği süre içinde tamamlayamaması.",
+    "tr_solution": "• Ağ bağlantısını kontrol edin ve büyük veri yüklemelerini küçük parçalara (chunk) bölerek gönderin.",
+    "code_example": "HTTP/1.1 408 Request Timeout\nConnection: close"
+  },
+  {
+    "code": "HTTP 409 Conflict",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the request could not be processed because of a conflict with the current state of the target resource.",
+    "tr_root_cause": "Aynı e-posta adresi veya kullanıcı adıyla ikinci kez kayıt oluşturulmaya çalışılması ya da eşzamanlı veri güncelleme çakışması.",
+    "tr_solution": "• Kayıt eklemeden önce benzersiz alanların sistemde mevcut olup olmadığını kontrol edin ve kullanıcıya açıklayıcı uyarı gösterin.",
+    "code_example": "HTTP/1.1 409 Conflict\n{\"error\": \"Email address is already registered\"}"
+  },
+  {
+    "code": "HTTP 413 Payload Too Large",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the request entity is larger than limits defined by the server.",
+    "tr_root_cause": "Sunucunun izin verdiği maksimum dosya yükleme boyutundan (örneğin Nginx client_max_body_size 1MB) daha büyük bir dosya gönderilmesi.",
+    "tr_solution": "• Gönderilen görsel veya dosyayı istemci tarafında sıkıştırın ya da sunucu yapılandırmasında yükleme limitini artırın.",
+    "code_example": "client_max_body_size 20M; # Nginx yapılandırma örneği"
+  },
+  {
+    "code": "HTTP 415 Unsupported Media Type",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the server refuses to accept the request because the payload format is in an unsupported format.",
+    "tr_root_cause": "JSON bekleyen bir API'ye Content-Type başlığı olmadan veya text/plain, form-data formatında veri gönderilmesi.",
+    "tr_solution": "• İstek başlığına 'Content-Type: application/json' ifadesini ekleyin.",
+    "code_example": "POST /api/login HTTP/1.1\nContent-Type: application/json"
+  },
+  {
+    "code": "HTTP 422 Unprocessable Entity",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the server understands the content type and syntax of the request, but was unable to process the contained instructions due to validation errors.",
+    "tr_root_cause": "JSON formatı doğru olsa bile alan içeriklerinin doğrulama kurallarından (örneğin geçersiz e-posta biçimi veya 4 haneli şifre) geçememesi.",
+    "tr_solution": "• Sunucudan dönen doğrulama (validation) hata detaylarını okuyarak form alanlarını kurallara uygun doldurun.",
+    "code_example": "HTTP/1.1 422 Unprocessable Entity\n{\"errors\": {\"password\": [\"Must be at least 8 characters\"]}}"
+  },
+  {
+    "code": "HTTP 503 Service Unavailable",
+    "category": "Web / HTTP",
+    "en_definition": "Indicates that the server is currently unable to handle the request due to temporary overloading or scheduled maintenance.",
+    "tr_root_cause": "Sunucunun bakım modunda olması, aşırı trafik altında kalması veya veritabanı havuzunun tükenmesi.",
+    "tr_solution": "• Kısa bir bekleme süresinden sonra isteği tekrarlayın; sunucu yöneticisiyseniz servis kaynaklarını ve günlükleri kontrol edin.",
+    "code_example": "HTTP/1.1 503 Service Unavailable\nRetry-After: 120"
+  },
+  {
+    "code": "Deadlock Found When Trying to Get Lock (Error 1213)",
+    "category": "Database / SQL",
+    "en_definition": "Occurs when two or more database transactions mutually hold locks that the other needs, causing the DBMS to roll back one transaction.",
+    "tr_root_cause": "İki farklı veritabanı işleminin (transaction) aynı satırları farklı sıralarla kilitleyip birbirini sonsuza kadar beklemesi.",
+    "tr_solution": "• Tüm sorgularda tablo ve satırlara her zaman aynı sırayla erişin.\n• Transaction sürelerini kısa tutun ve yakalanan deadlock işlemini yeniden deneyin.",
+    "code_example": "START TRANSACTION;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;"
+  },
+  {
+    "code": "Lock Wait Timeout Exceeded (Error 1205)",
+    "category": "Database / SQL",
+    "en_definition": "Triggered when a transaction waits longer than innodb_lock_wait_timeout seconds for a row lock to be released.",
+    "tr_root_cause": "Başka bir işlemin COMMIT veya ROLLBACK yapmadan açık kalması nedeniyle ilgili satırdaki kilidin uzun süre kalkmaması.",
+    "tr_solution": "• Açık unutulan transaction bloklarını kapatın ve WHERE koşullarında indeksli sütunlar kullanarak tüm tablonun kilitlenmesini önleyin.",
+    "code_example": "SHOW PROCESSLIST;\n-- Uzun süre kilitli kalan işlemi sonlandırmak için: KILL <id>;"
+  },
+  {
+    "code": "Data Too Long for Column (Error 1406)",
+    "category": "Database / SQL",
+    "en_definition": "Raised when inserting or updating a string or value that exceeds the maximum defined length of the target column.",
+    "tr_root_cause": "Örneğin VARCHAR(50) olarak tanımlanmış bir sütuna 80 karakterlik bir metin kaydedilmeye çalışılması.",
+    "tr_solution": "• Sütun boyutunu ALTER TABLE ile genişletin veya uygulama tarafında kullanıcı girişine karakter sınırı koyun.",
+    "code_example": "ALTER TABLE ogrenciler MODIFY COLUMN adres VARCHAR(255);"
+  },
+  {
+    "code": "Column Cannot Be Null (Error 1048)",
+    "category": "Database / SQL",
+    "en_definition": "Occurs when an INSERT or UPDATE statement attempts to assign a NULL value to a column defined with a NOT NULL constraint.",
+    "tr_root_cause": "Boş bırakılamaz (NOT NULL) olarak işaretlenmiş ve varsayılan değeri olmayan bir sütuna değer gönderilmemesi veya null gönderilmesi.",
+    "tr_solution": "• INSERT sorgusuna ilgili sütunu ve geçerli değerini ekleyin veya sütuna DEFAULT değer tanımlayın.",
+    "code_example": "INSERT INTO dersler (ders_kodu, ders_adi) VALUES ('BPR201', 'Mesleki Yabancı Dil');"
+  },
+  {
+    "code": "Subquery Returns More Than 1 Row (Error 1242)",
+    "category": "Database / SQL",
+    "en_definition": "Occurs when a scalar subquery used with a single-value comparison operator (=, <, >) returns multiple rows.",
+    "tr_root_cause": "Tek bir değer bekleyen '=' operatörünün sağındaki alt sorgunun (SELECT) birden fazla satır döndürmesi.",
+    "tr_solution": "• Eşittir (=) operatörü yerine IN operatörünü kullanın veya alt sorguyu tek satır dönecek şekilde filtreleyin.",
+    "code_example": "-- Hatalı: SELECT * FROM ogrenciler WHERE bolum_id = (SELECT id FROM bolumler);\n-- Doğru:  SELECT * FROM ogrenciler WHERE bolum_id IN (SELECT id FROM bolumler);"
+  },
+  {
+    "code": "Too Many Connections (Error 1040)",
+    "category": "Database / SQL",
+    "en_definition": "Triggered when all available connection slots on the database server (max_connections) are already in use by active clients.",
+    "tr_root_cause": "Açılan veritabanı bağlantılarının (Connection) iş bittikten sonra kapatılmaması ve bağlantı havuzunun dolması.",
+    "tr_solution": "• Her veritabanı işleminden sonra conn.close() çağrısını try-with-resources ile garanti altına alın.",
+    "code_example": "try (Connection conn = DriverManager.getConnection(url, user, pass)) {\n    // Sorguyu çalıştır; blok bitince otomatik kapanır\n}"
+  },
+  {
+    "code": "Multiple Primary Key Defined (Error 1068)",
+    "category": "Database / SQL",
+    "en_definition": "Raised when an ALTER TABLE or CREATE TABLE statement attempts to add a second PRIMARY KEY to a table that already has one.",
+    "tr_root_cause": "Bir tabloda halihazırda birincil anahtar (PRIMARY KEY) tanımlıyken ikinci bir sütuna daha birincil anahtar eklenmeye çalışılması.",
+    "tr_solution": "• Bir tabloda yalnızca tek bir PRIMARY KEY olabilir; ikinci sütun için UNIQUE indeksi kullanın veya önce mevcut anahtarı kaldırın.",
+    "code_example": "ALTER TABLE kullanicilar ADD UNIQUE INDEX idx_tc (tc_no);"
+  },
+  {
+    "code": "Cannot Delete or Update a Parent Row (Error 1451)",
+    "category": "Database / SQL",
+    "en_definition": "Foreign key constraint error preventing deletion or modification of a parent record that is still referenced by child rows.",
+    "tr_root_cause": "Alt tabloda (örneğin notlar tablosunda) kaydı bulunan bir ana tablo kaydının (örneğin öğrencinin) doğrudan silinmeye çalışılması.",
+    "tr_solution": "• Önce alt tablodaki bağlı kayıtları silin veya yabancı anahtar ilişkisinde ON DELETE CASCADE kuralını tanımlayın.",
+    "code_example": "DELETE FROM notlar WHERE ogrenci_id = 15;\nDELETE FROM ogrenciler WHERE id = 15;"
+  },
+  {
+    "code": "ERR_NAME_NOT_RESOLVED",
+    "category": "Network",
+    "en_definition": "Browser network error indicating that the hostname in the URL could not be translated into an IP address by DNS.",
+    "tr_root_cause": "Alan adının hatalı yazılması, yerel DNS önbelleğinin bozulması veya internet erişiminin kesilmesi.",
+    "tr_solution": "• Alan adını kontrol edin, DNS önbelleğini temizleyin (ipconfig /flushdns) veya DNS sunucusunu 8.8.8.8 / 1.1.1.1 olarak test edin.",
+    "code_example": "ipconfig /flushdns"
+  },
+  {
+    "code": "ERR_TOO_MANY_REDIRECTS",
+    "category": "Network",
+    "en_definition": "Occurs when a browser or HTTP client gets stuck in an infinite redirection loop between two or more URLs.",
+    "tr_root_cause": "Sunucu yönlendirme kurallarının (örneğin HTTP -> HTTPS ve HTTPS -> HTTP) birbirini sonsuz döngüye sokması veya bozuk oturum çerezleri.",
+    "tr_solution": "• Tarayıcı çerezlerini temizleyin ve ters vekil sunucu (Nginx/Cloudflare) SSL yönlendirme ayarlarını kontrol edin.",
+    "code_example": "# Cloudflare + Nginx ortamında SSL modunu 'Flexible' yerine 'Full' yapın"
+  },
+  {
+    "code": "ECONNRESET: Connection Reset by Peer",
+    "category": "Network",
+    "en_definition": "Indicates that the remote server abruptly closed the TCP connection while data was still being transmitted.",
+    "tr_root_cause": "Karşı sunucunun işlem sırasında yeniden başlatılması, güvenlik duvarının bağlantıyı kesmesi veya zaman aşımı.",
+    "tr_solution": "• İstekleri yeniden deneme (retry) mekanizmasıyla koruyun ve sunucu tarafındaki hata günlüklerini kontrol edin.",
+    "code_example": "Error: read ECONNRESET at TCP.onStreamRead"
+  },
+  {
+    "code": "ENOTFOUND / No Route to Host",
+    "category": "Network",
+    "en_definition": "System networking error indicating that the target host address cannot be reached via any configured network gateway.",
+    "tr_root_cause": "Yerel ağdaki sunucunun kapalı olması, VPN bağlantısının kopması veya farklı alt ağdaki (subnet) IP adresine erişilmeye çalışılması.",
+    "tr_solution": "• İstemci ve sunucunun aynı ağda olduğunu doğrulayın ve ping komutuyla erişilebilirliği test edin.",
+    "code_example": "ping 192.168.1.100"
+  },
+  {
+    "code": "Mixed Content: Blocked Loading Active Content",
+    "category": "Network",
+    "en_definition": "Security error triggered when an HTTPS web page attempts to load scripts, stylesheets, or API data over an insecure HTTP connection.",
+    "tr_root_cause": "Güvenli (HTTPS) açılan bir web sayfasının içinden şifresiz (HTTP) bir adrese istek atılması.",
+    "tr_solution": "• Tüm API ve kaynak bağlantılarını 'http://' yerine 'https://' protokolüne güncelleyin.",
+    "code_example": "// Hatalı: fetch('http://api.site.com/data')\n// Doğru:  fetch('https://api.site.com/data')"
+  },
+  {
+    "code": "ERR_NETWORK_CHANGED",
+    "category": "Network",
+    "en_definition": "Triggered when the device switches network interfaces (such as moving from Wi-Fi to mobile data) mid-request.",
+    "tr_root_cause": "Veri alışverişi sürerken cihazın Wi-Fi ağından kopması, VPN açılması veya IP adresinin değişmesi.",
+    "tr_solution": "• Ağ bağlantısı stabilize olduktan sonra isteği otomatik veya manuel olarak yeniden başlatın.",
+    "code_example": "net::ERR_NETWORK_CHANGED"
+  },
+  {
+    "code": "DNS SERVFAIL (RCODE 2)",
+    "category": "Network",
+    "en_definition": "DNS server failure indicating that the authoritative name server encountered an internal error and could not answer the query.",
+    "tr_root_cause": "Alan adının DNS kayıtlarının (NS/DNSSEC) yanlış yapılandırılması veya yetkili DNS sunucusunun yanıt verememesi.",
+    "tr_solution": "• Alan adı sağlayıcınızdaki NS (Name Server) ve DNSSEC kayıtlarını doğrulayın.",
+    "code_example": "nslookup example.com 8.8.8.8"
+  },
+  {
+    "code": "SMTP 550 Requested Action Not Taken / Mailbox Unavailable",
+    "category": "Network",
+    "en_definition": "Mail server error indicating that the recipient email address does not exist or rejected the incoming message.",
+    "tr_root_cause": "Alıcı e-posta adresinin yanlış yazılması, hesabın kapalı olması veya gönderici sunucunun SPF/DKIM doğrulamasından geçememesi.",
+    "tr_solution": "• Alıcı e-posta adresini kontrol edin ve gönderici alan adının SPF/DKIM DNS kayıtlarını yapılandırın.",
+    "code_example": "550 5.1.1 The email account that you tried to reach does not exist"
+  },
+  {
+    "code": "Incompatible Types / Type Mismatch",
+    "category": "Syntax & Build",
+    "en_definition": "Compile-time error raised when a value or expression of one data type is assigned to a variable of an incompatible type.",
+    "tr_root_cause": "Örneğin String türündeki bir verinin doğrudan int türünde bir değişkene atanmaya çalışılması.",
+    "tr_solution": "• Değişken tipini düzeltin veya uygun dönüşüm metodunu (Integer.parseInt, String.valueOf vb.) kullanın.",
+    "code_example": "// Hatalı: int sayi = \"42\";\n// Doğru:  int sayi = Integer.parseInt(\"42\");"
+  },
+  {
+    "code": "Variable Might Not Have Been Initialized",
+    "category": "Syntax & Build",
+    "en_definition": "Compile-time error in Java indicating that a local variable is read before being guaranteed a value on all code paths.",
+    "tr_root_cause": "Metot içinde tanımlanan yerel değişkene başlangıç değeri verilmeden sadece belirli bir if koşulu içinde değer atanması.",
+    "tr_solution": "• Yerel değişkeni tanımladığınız satırda varsayılan bir başlangıç değeri (0, false, \"\" veya null) atayın.",
+    "code_example": "int total = 0;\nif (isActive) { total = 10; }\nSystem.out.println(total);"
+  },
+  {
+    "code": "Unreachable Statement",
+    "category": "Syntax & Build",
+    "en_definition": "Compile-time error indicating that lines of code can never be executed because they appear after return, break, continue, or throw.",
+    "tr_root_cause": "return veya break komutundan hemen sonra aynı blok içine çalıştırılabilir kod satırı yazılması.",
+    "tr_solution": "• return ifadesini metodun en sonuna taşıyın veya gereksiz kod satırlarını temizleyin.",
+    "code_example": "public int getNumber() {\n    return 5;\n    // System.out.println(\"Bu satır asla çalışmaz\");\n}"
+  },
+  {
+    "code": "npm ERR! ERESOLVE Unable to Resolve Dependency Tree",
+    "category": "Syntax & Build",
+    "en_definition": "Node.js package manager error triggered when installed packages require conflicting versions of a shared peer dependency.",
+    "tr_root_cause": "Projeye eklenmek istenen kütüphanenin mevcut React/Node sürümüyle uyumsuz bir alt sürüm talep etmesi.",
+    "tr_solution": "• Uyumlu paket sürümlerini güncelleyin veya geçici çözüm olarak --legacy-peer-deps bayrağı ile kurulum yapın.",
+    "code_example": "npm install --legacy-peer-deps"
+  },
+  {
+    "code": "JSON.parse: Unexpected End of JSON Input",
+    "category": "Syntax & Build",
+    "en_definition": "Syntax error thrown when the JSON parser receives an empty string or truncated JSON data missing closing brackets.",
+    "tr_root_cause": "Sunucudan boş yanıt (empty body) dönmesi veya JSON metninin sonundaki '}' / ']' karakterinin eksik kalması.",
+    "tr_solution": "• Ayrıştırma (parse) öncesinde gelen metnin boş olmadığını ve geçerli JSON formatında olduğunu kontrol edin.",
+    "code_example": "const data = rawText ? JSON.parse(rawText) : [];"
+  },
+  {
+    "code": "ModuleNotFoundError: No Module Named '...'",
+    "category": "Syntax & Build",
+    "en_definition": "Python runtime error raised when an import statement cannot locate the specified module or third-party package.",
+    "tr_root_cause": "İlgili kütüphanenin pip ile kurulmamış olması veya IDE'nin yanlış sanal ortamı (venv) kullanması.",
+    "tr_solution": "• Aktif sanal ortamda 'pip install <paket_adi>' komutunu çalıştırın.",
+    "code_example": "pip install requests"
+  },
+  {
+    "code": "Linker Error: Undefined Reference / Unresolved External Symbol",
+    "category": "Syntax & Build",
+    "en_definition": "Build error in C/C++ occurring when a function or variable is declared in a header file, but its implementation is missing during linking.",
+    "tr_root_cause": "Fonksiyon prototipinin yazılmasına rağmen gövdesinin tanımlanmaması veya ilgili kaynak (.cpp) / kütüphane dosyasının derleyiciye verilmemesi.",
+    "tr_solution": "• Bildirilen tüm fonksiyonların gövdelerinin yazıldığını ve tüm kaynak dosyaların derleme komutuna eklendiğini doğrulayın.",
+    "code_example": "g++ main.cpp helper.cpp -o program"
+  },
+  {
+    "code": "Segmentation Fault (SIGSEGV / Exit Code 139)",
+    "category": "Syntax & Build",
+    "en_definition": "Low-level memory access violation occurring when a program attempts to read or write a memory location it is not permitted to access.",
+    "tr_root_cause": "C/C++ dillerinde boş (NULL) veya serbest bırakılmış (dangling) bir işaretçiye (pointer) erişilmesi ya da dizi sınırlarının taşılması.",
+    "tr_solution": "• İşaretçileri kullanmadan önce NULL kontrolü yapın ve bellek sınırlarını aşmadığınızdan emin olun.",
+    "code_example": "if (ptr != NULL) {\n    *ptr = 10;\n}"
+  },
+  {
+    "code": "Gradle Sync Failed: Could Not Resolve Dependency",
+    "category": "Android & Git",
+    "en_definition": "Android Studio build error indicating that Gradle could not download or locate a required library artifact from configured repositories.",
+    "tr_root_cause": "Kütüphane adının veya sürüm numarasının yanlış yazılması, internet bağlantısının olmaması ya da Offline Mode'un açık kalması.",
+    "tr_solution": "• build.gradle.kts dosyasındaki bağımlılık adını kontrol edin, internet bağlantısını doğrulayın ve Sync Now çalıştırın.",
+    "code_example": "implementation(\"androidx.recyclerview:recyclerview:1.3.2\")"
+  },
+  {
+    "code": "CalledFromWrongThreadException",
+    "category": "Android & Git",
+    "en_definition": "Thrown in Android when a background thread attempts to modify UI views directly instead of using the main UI thread.",
+    "tr_root_cause": "Arka plan iş parçacığından (Thread/Executor) doğrudan TextView veya RecyclerView içeriğinin güncellenmeye çalışılması.",
+    "tr_solution": "• Arayüz güncellemelerini runOnUiThread() veya Handler(Looper.getMainLooper()) içine alın.",
+    "code_example": "runOnUiThread(() -> textView.setText(\"Güncellendi\"));"
+  },
+  {
+    "code": "WindowLeaked: Activity Has Leaked Window",
+    "category": "Android & Git",
+    "en_definition": "Occurs when an Activity finishes or is destroyed while an AlertDialog or ProgressDialog attached to it is still visible on screen.",
+    "tr_root_cause": "Ekranda açık bir diyalog penceresi varken Activity'nin kapatılması veya ekran döndürme sırasında pencerenin kapatılmaması.",
+    "tr_solution": "• Activity'nin onDestroy() metodunda açık olan diyaloğu dialog.dismiss() ile kapatın.",
+    "code_example": "@Override\nprotected void onDestroy() {\n    if (dialog != null && dialog.isShowing()) dialog.dismiss();\n    super.onDestroy();\n}"
+  },
+  {
+    "code": "Resources$NotFoundException",
+    "category": "Android & Git",
+    "en_definition": "Thrown when Android cannot locate a requested resource ID, or when an integer value is mistakenly passed to setText() instead of a String.",
+    "tr_root_cause": "textView.setText(sayi) şeklinde doğrudan int değer verilmesi (Android bunu kaynak ID'si sanar) veya eksik drawable/string kaynağı.",
+    "tr_solution": "• Sayısal değerleri TextView'a yazdırırken String.valueOf(sayi) kullanın.",
+    "code_example": "// Hatalı: tvCount.setText(42);\n// Doğru:  tvCount.setText(String.valueOf(42));"
+  },
+  {
+    "code": "Manifest Merger Failed",
+    "category": "Android & Git",
+    "en_definition": "Build error occurring when Gradle fails to combine AndroidManifest.xml files from the main app and third-party libraries due to conflicting attributes.",
+    "tr_root_cause": "Android 12+ hedefli projelerde intent-filter içeren bileşenlerde android:exported özelliğinin belirtilmemesi veya çakışan izinler.",
+    "tr_solution": "• Build sekmesindeki 'Merged Manifest' hatasını okuyun ve ilgili <activity> etiketine android:exported=\"true\" veya \"false\" ekleyin.",
+    "code_example": "<activity android:name=\".MainActivity\" android:exported=\"true\">"
+  },
+  {
+    "code": "fatal: not a git repository (or any of the parent directories)",
+    "category": "Android & Git",
+    "en_definition": "Git error indicating that a Git command was executed inside a folder that has not been initialized as a Git repository.",
+    "tr_root_cause": "Henüz 'git init' çalıştırılmamış bir klasörde veya proje ana dizininin dışındaki bir klasörde Git komutu çalıştırılması.",
+    "tr_solution": "• Terminalde doğru proje klasörüne girin (cd ProjeAdi) ve gerekirse 'git init' ile depoyu başlatın.",
+    "code_example": "cd ErrorDictionary\ngit init"
+  },
+  {
+    "code": "fatal: Authentication failed / Permission denied (publickey)",
+    "category": "Android & Git",
+    "en_definition": "Occurs when Git cannot authenticate your credentials or SSH key with a remote host such as GitHub.",
+    "tr_root_cause": "GitHub şifresi yerine Personal Access Token (PAT) kullanılmaması, oturum süresinin dolması veya SSH anahtarının hesaba eklenmemesi.",
+    "tr_solution": "• Android Studio'da Settings -> Version Control -> GitHub üzerinden hesabınıza yeniden giriş yapın veya geçerli bir token kullanın.",
+    "code_example": "git remote -v"
+  },
+  {
+    "code": "error: Your local changes would be overwritten by merge",
+    "category": "Android & Git",
+    "en_definition": "Git error preventing a pull or checkout because uncommitted local modifications conflict with incoming file changes.",
+    "tr_root_cause": "Yerel bilgisayarda değiştirilmiş ancak henüz commit edilmemiş dosyalar varken uzak depodan 'git pull' yapılmaya çalışılması.",
+    "tr_solution": "• Değişikliklerinizi önce commit edin veya geçici olarak 'git stash' ile rafa kaldırıp pull yaptıktan sonra 'git stash pop' ile geri alın.",
+    "code_example": "git stash\ngit pull origin main\ngit stash pop"
+  },
+  {
+    "code": "Linux EACCES (Errno 13): Permission Denied",
+    "category": "OS & Docker",
+    "en_definition": "POSIX operating system error raised when a process lacks the required read, write, or execute permissions for a file, directory, or socket.",
+    "tr_root_cause": "Çalıştırılmak istenen betikte çalıştırma (+x) izninin bulunmaması veya sistem dizinlerine normal kullanıcı yetkisiyle yazılmaya çalışılması.",
+    "tr_solution": "• Betik dosyasına çalıştırma izni vermek için 'chmod +x dosya.sh' komutunu kullanın.\n• Sistem düzeyindeki işlemler için komutu 'sudo' ile çalıştırın veya dosya sahipliğini 'chown' ile düzenleyin.",
+    "code_example": "chmod +x deploy.sh\n./deploy.sh"
+  },
+  {
+    "code": "Linux ENOENT (Errno 2): No Such File or Directory",
+    "category": "OS & Docker",
+    "en_definition": "System call error indicating that a specified file path, symbolic link target, or directory does not exist on the filesystem.",
+    "tr_root_cause": "Dosya veya klasör yolunun yanlış yazılması, kırık sembolik bağlantı (broken symlink) ya da dosyanın henüz oluşturulmamış olması.",
+    "tr_solution": "• 'ls -la' ve 'pwd' komutlarıyla bulunduğunuz dizini ve dosya adının büyük/küçük harf uyumunu doğrulayın.\n• Eksik üst klasörleri oluşturmak için 'mkdir -p' kullanın.",
+    "code_example": "mkdir -p /var/www/app/logs\nls -la /var/www/app"
+  },
+  {
+    "code": "Linux ENOSPC (Errno 28): No Space Left on Device",
+    "category": "OS & Docker",
+    "en_definition": "Occurs when the target filesystem has run out of available disk blocks or free inodes to create new files.",
+    "tr_root_cause": "Sunucu diskinin %100 dolması (log dosyaları, eski paketler veya Docker imajları nedeniyle) ya da diskteki inode limitinin tükenmesi.",
+    "tr_solution": "• 'df -h' ile disk doluluğunu, 'df -i' ile inode kullanımını kontrol edin.\n• Gereksiz log dosyalarını, önbelleği ('apt clean') ve kullanılmayan Docker verilerini temizleyin.",
+    "code_example": "df -h\ndu -sh /var/log/* | sort -hr | head -n 10"
+  },
+  {
+    "code": "Linux EPIPE (Errno 32): Broken Pipe",
+    "category": "OS & Docker",
+    "en_definition": "Triggered when a process attempts to write data to a pipe or socket whose reading end has already been closed by the peer.",
+    "tr_root_cause": "Veri okuyan karşı tarafın (istemci, SSH oturumu veya alt komut) veri aktarımı bitmeden bağlantıyı kapatması.",
+    "tr_solution": "• SSH bağlantılarında zaman aşımını önlemek için ServerAliveInterval ayarını yapılandırın.\n• Ağ uygulamalarında istemci bağlantıyı kestiğinde yazma işlemini sonlandırın.",
+    "code_example": "ssh -o ServerAliveInterval=60 user@server_ip"
+  },
+  {
+    "code": "Linux EPERM (Errno 1): Operation Not Permitted",
+    "category": "OS & Docker",
+    "en_definition": "Kernel security error indicating that the calling process lacks the required root privileges or Linux capabilities for a restricted system operation.",
+    "tr_root_cause": "1024 altındaki ağ portlarını (örneğin 80 veya 443) dinlemek, sistem saatini değiştirmek veya süreç sonlandırmak için root yetkisi gerekmesi.",
+    "tr_solution": "• İşlemi 'sudo' ile başlatın veya uygulamayı 1024 üzerindeki (8080, 3000) bir portta çalıştırıp Nginx ile yönlendirin.",
+    "code_example": "sudo setcap 'cap_net_bind_service=+ep' /usr/bin/node"
+  },
+  {
+    "code": "Linux OOM Killer: Killed Process (Exit Code 137 / SIGKILL)",
+    "category": "OS & Docker",
+    "en_definition": "Kernel memory protection event where the Out-Of-Memory killer terminates a high-memory process to prevent total system freeze.",
+    "tr_root_cause": "Sistemdeki fiziksel RAM ve Swap alanının tamamen tükenmesi üzerine Linux çekirdeğinin en çok bellek tüketen uygulamayı zorla sonlandırması.",
+    "tr_solution": "• 'dmesg -T | grep -i oom' komutuyla sonlandırılan süreci doğrulayın.\n• Uygulamanın bellek kullanımını optimize edin veya sunucuya Swap alanı ekleyin.",
+    "code_example": "dmesg -T | grep -i -E 'killed process|oom'\nfree -h"
+  },
+  {
+    "code": "Linux bash: command not found (Exit Code 127)",
+    "category": "OS & Docker",
+    "en_definition": "Shell execution error indicating that the entered command or binary cannot be located in any directory listed in the $PATH environment variable.",
+    "tr_root_cause": "İlgili programın sistemde kurulu olmaması, komut adının yanlış yazılması veya programın kurulu olduğu klasörün PATH değişkenine eklenmemiş olması.",
+    "tr_solution": "• Paketi 'apt install' veya 'dnf install' ile kurun ya da programın kurulum dizinini '~/.bashrc' içindeki PATH değişkenine ekleyin.",
+    "code_example": "export PATH=$PATH:/usr/local/bin\nsource ~/.bashrc"
+  },
+  {
+    "code": "Linux Systemd: Failed to Start Service (Active: failed)",
+    "category": "OS & Docker",
+    "en_definition": "Service manager error raised when a background daemon exits abnormally during startup due to configuration or port errors.",
+    "tr_root_cause": "Nginx, MySQL veya özel bir servisin yapılandırma dosyasında sözdizimi hatası bulunması ya da kullanacağı portun dolu olması.",
+    "tr_solution": "• 'systemctl status <servis>' ve 'journalctl -xeu <servis>' komutlarıyla gerçek hata satırını okuyup yapılandırmayı düzeltin.",
+    "code_example": "sudo systemctl status nginx\nsudo journalctl -xeu nginx --no-pager"
+  },
+  {
+    "code": "Windows 0x80070005: E_ACCESSDENIED (Access Is Denied)",
+    "category": "OS & Docker",
+    "en_definition": "Windows HRESULT security error indicating that the user account or process lacks administrator permissions to modify a file, registry key, or service.",
+    "tr_root_cause": "Programın 'Yönetici olarak çalıştır' yetkisi olmadan sistem klasörlerine (C:\\Windows, Program Files) veya Kayıt Defteri'ne erişmeye çalışması.",
+    "tr_solution": "• Komut İstemi (CMD), PowerShell veya ilgili uygulamayı sağ tıklayıp 'Yönetici olarak çalıştır' seçeneğiyle başlatın.\n• Klasör güvenlik sekmesinden kullanıcı izinlerini kontrol edin.",
+    "code_example": "icacls \"C:\\AppData\" /grant Users:F"
+  },
+  {
+    "code": "Windows 0x80070002: ERROR_FILE_NOT_FOUND",
+    "category": "OS & Docker",
+    "en_definition": "Win32 error code indicating that the system cannot find the specified executable, update package, or configuration file.",
+    "tr_root_cause": "Çalıştırılmak istenen dosyanın silinmiş olması, ortam değişkeni (PATH) yolunun bozulması veya bozuk Windows Update önbelleği.",
+    "tr_solution": "• Dosya yolunu ve Ortam Değişkenleri (Environment Variables) listesini kontrol edin.\n• Sistem dosyalarını onarmak için Yönetici CMD üzerinde 'sfc /scannow' çalıştırın.",
+    "code_example": "sfc /scannow"
+  },
+  {
+    "code": "Windows 0x80070020: ERROR_SHARING_VIOLATION",
+    "category": "OS & Docker",
+    "en_definition": "Filesystem lock error occurring when a process attempts to delete, rename, or overwrite a file currently locked by another running program.",
+    "tr_root_cause": "Silinmek veya güncellenmek istenen dosyanın arka planda başka bir program, derleyici veya antivirüs tarafından açık tutulması.",
+    "tr_solution": "• Dosyayı kullanan uygulamayı Görev Yöneticisi'nden kapatın veya Resource Monitor (Kaynak İzleyicisi) üzerinden kilitleyen süreci bulup sonlandırın.",
+    "code_example": "tasklist /m dosya_adi.dll"
+  },
+  {
+    "code": "Windows 0xC0000005: STATUS_ACCESS_VIOLATION",
+    "category": "OS & Docker",
+    "en_definition": "Critical Windows NT runtime exception thrown when an application attempts to read from or write to an invalid or protected virtual memory address.",
+    "tr_root_cause": "C/C++ veya native uygulamalarda null/bozuk işaretçi (pointer) kullanımı, taşan dizi erişimi veya bozuk RAM/sürücü modülü.",
+    "tr_solution": "• Uygulamayı hata ayıklayıcı (Debugger) ile çalıştırarak bellek ihlali oluşan satırı tespit edin; güncel ekran kartı ve sistem sürücülerini yükleyin.",
+    "code_example": "Exception Code: 0xC0000005 (Access Violation)"
+  },
+  {
+    "code": "Windows 0xC0000135: STATUS_DLL_NOT_FOUND",
+    "category": "OS & Docker",
+    "en_definition": "Application startup failure occurring when the Windows loader cannot locate a required Dynamic Link Library (.dll) dependency.",
+    "tr_root_cause": "Uygulamanın ihtiyaç duyduğu Visual C++ Redistributable, .NET çalışma zamanı veya özel DLL dosyasının sistemde eksik olması.",
+    "tr_solution": "• Eksik DLL dosyasının ait olduğu Microsoft Visual C++ Redistributable paketini kurun veya DLL dosyasını uygulamanın çalıştığı klasöre ekleyin.",
+    "code_example": "// Eksik kütüphane örneği: VCRUNTIME140.dll veya MSVCP140.dll"
+  },
+  {
+    "code": "Windows BSOD: CRITICAL_PROCESS_DIED (0x000000EF)",
+    "category": "OS & Docker",
+    "en_definition": "Windows Blue Screen of Death stop code triggered when an essential system process required for operating system stability terminates unexpectedly.",
+    "tr_root_cause": "Bozulmuş sistem dosyaları, hatalı disk/SSD sürücüsü veya kayıt defteri bozulması nedeniyle kritik bir Windows hizmetinin çökmesi.",
+    "tr_solution": "• Güvenli Mod'da bilgisayarı başlatıp Yönetici Komut İstemi üzerinde DISM ve SFC sistem onarım komutlarını çalıştırın.",
+    "code_example": "DISM /Online /Cleanup-Image /RestoreHealth\nsfc /scannow"
+  },
+  {
+    "code": "Windows BSOD: MEMORY_MANAGEMENT (0x0000001A)",
+    "category": "OS & Docker",
+    "en_definition": "Windows kernel stop code indicating that a severe memory management error or hardware RAM corruption has been detected.",
+    "tr_root_cause": "Arızalı RAM modülü, XMP bellek profili kararsızlığı, bozuk sanal bellek (pagefile) veya hatalı çekirdek sürücüsü.",
+    "tr_solution": "• Windows Bellek Tanılama (mdsched.exe) aracını çalıştırarak RAM modüllerini test edin ve BIOS bellek ayarlarını varsayılana döndürün.",
+    "code_example": "mdsched.exe"
+  },
+  {
+    "code": "Windows Service Error 1053: Service Did Not Respond in Timely Fashion",
+    "category": "OS & Docker",
+    "en_definition": "Windows Service Control Manager error raised when a service fails to complete its startup handshake within the default 30-second timeout.",
+    "tr_root_cause": "Arka plan servisinin başlangıçta veritabanı veya ağ bağlantısı beklerken 30 saniyeden uzun süre yanıt vermemesi ya da eksik .NET bağımlılığı.",
+    "tr_solution": "• Servis başlangıç kodundaki ağır işlemleri ayrı bir Thread'e taşıyın ve Windows Olay Görüntüleyicisi (Event Viewer) hata kayıtlarını inceleyin.",
+    "code_example": "sc queryex <ServisAdi>"
+  },
+  {
+    "code": "Docker: Cannot Connect to the Docker Daemon",
+    "category": "OS & Docker",
+    "en_definition": "CLI client error indicating that the Docker background daemon service is not running or the user lacks permission to access the Docker socket.",
+    "tr_root_cause": "Windows/macOS'ta Docker Desktop uygulamasının başlatılmamış olması veya Linux'ta docker servisinin kapalı olması / kullanıcının docker grubunda bulunmaması.",
+    "tr_solution": "• Docker Desktop'ı başlatın veya Linux'ta 'sudo systemctl start docker' komutunu çalıştırıp kullanıcınızı 'docker' grubuna ekleyin.",
+    "code_example": "sudo systemctl start docker\nsudo usermod -aG docker $USER"
+  },
+  {
+    "code": "Docker: Conflict. The Container Name Is Already in Use",
+    "category": "OS & Docker",
+    "en_definition": "Daemon error raised when running 'docker run --name' with a container name already assigned to a running or stopped container.",
+    "tr_root_cause": "Aynı isimde durdurulmuş (exited) veya çalışan bir konteynerin sistemde halihazırda kayıtlı olması.",
+    "tr_solution": "• Eski konteyneri 'docker rm -f <konteyner_adi>' ile silin veya tek kullanımlık testlerde 'docker run --rm' parametresini kullanın.",
+    "code_example": "docker ps -a\ndocker rm -f my_mysql_container"
+  },
+  {
+    "code": "Docker: Bind for 0.0.0.0:8080 Failed: Port Is Already Allocated",
+    "category": "OS & Docker",
+    "en_definition": "Network binding error occurring when Docker attempts to map a container port to a host port already occupied by another process or container.",
+    "tr_root_cause": "Bilgisayarda (host) ilgili portun başka bir uygulama veya başka bir Docker konteyneri tarafından dinleniyor olması.",
+    "tr_solution": "• Host tarafındaki port eşlemesini boş bir porta değiştirin (örneğin '-p 8081:8080') veya portu kullanan diğer servisi durdurun.",
+    "code_example": "docker run -d -p 8081:80 nginx:alpine"
+  },
+  {
+    "code": "Docker: Pull Access Denied / Manifest Unknown",
+    "category": "OS & Docker",
+    "en_definition": "Registry error indicating that the requested Docker image or tag does not exist, or the user is not authenticated to access a private repository.",
+    "tr_root_cause": "İmaj adının veya sürüm etiketinin (tag) yanlış yazılması ya da özel (private) bir depo için 'docker login' yapılmamış olması.",
+    "tr_solution": "• Docker Hub üzerindeki imaj adını ve geçerli etiketini (örneğin :latest veya :17-alpine) doğrulayın; özel depolar için 'docker login' çalıştırın.",
+    "code_example": "docker login\ndocker pull mysql:8.0"
+  },
+  {
+    "code": "Docker: Container Exited with Code 137 (OOMKilled)",
+    "category": "OS & Docker",
+    "en_definition": "Container termination status indicating that the container exceeded its allocated memory limit and was killed by the host kernel with SIGKILL.",
+    "tr_root_cause": "Konteyner içindeki uygulamanın Docker için ayrılan RAM sınırını aşması veya manuel olarak 'docker kill' ile durdurulması.",
+    "tr_solution": "• 'docker inspect <konteyner>' ile OOMKilled durumunu kontrol edin ve '--memory' parametresiyle konteynere daha yüksek RAM limiti atayın.",
+    "code_example": "docker run -d --memory=\"2g\" --name api_app my_image"
+  },
+  {
+    "code": "Docker: Container Exited with Code 126 / 127",
+    "category": "OS & Docker",
+    "en_definition": "Container startup failure indicating either a permission/format problem with the entrypoint script (126) or a missing executable command inside the image (127).",
+    "tr_root_cause": "Dockerfile içindeki ENTRYPOINT/CMD komutunun imaj içinde kurulu olmaması (127) veya çalıştırma izninin/CRLF satır sonu formatının bozuk olması (126).",
+    "tr_solution": "• Dockerfile içinde betiğe 'chmod +x entrypoint.sh' izni verin ve Windows'ta düzenlediğiniz betikleri LF (Unix) satır sonu formatında kaydedin.",
+    "code_example": "RUN chmod +x /app/entrypoint.sh\nENTRYPOINT [\"/app/entrypoint.sh\"]"
+  },
+  {
+    "code": "Docker Build: COPY Failed: File Not Found in Build Context",
+    "category": "OS & Docker",
+    "en_definition": "Image build error occurring when a COPY or ADD instruction references a file outside the build context directory or excluded by .dockerignore.",
+    "tr_root_cause": "Kopyalanmak istenen dosyanın 'docker build' komutunun çalıştırıldığı dizinin üstünde kalması veya '.dockerignore' dosyası tarafından engellenmesi.",
+    "tr_solution": "• Kopyalanacak dosyaların Dockerfile ile aynı dizinde veya alt dizinlerinde olduğundan emin olun ve '.dockerignore' içeriğini kontrol edin.",
+    "code_example": "docker build -t my_app:1.0 ."
+  },
+  {
+    "code": "Docker Compose: Network or Volume Not Found",
+    "category": "OS & Docker",
+    "en_definition": "Orchestration error raised when docker-compose.yml references an external network or named volume that has not been created on the Docker host.",
+    "tr_root_cause": "'external: true' olarak işaretlenen ağın veya kalıcı veri biriminin (volume) önceden oluşturulmamış olması.",
+    "tr_solution": "• Eksik ağı/birimi 'docker network create' veya 'docker volume create' ile oluşturun ya da YAML dosyasından 'external: true' satırını kaldırın.",
+    "code_example": "docker network create app_network\ndocker compose up -d"
+  }
+]
