@@ -1,3 +1,59 @@
 <resources>
-    <string name="app_name">IT Error Dictionary</string>
+    <string name="app_name">ErrorDictionary</string>
+    <string name="app_subtitle">Çevrimdışı IT Hata &amp; Teknik Terimler Sözlüğü</string>
+
+    <!-- Navigation -->
+    <string name="nav_dictionary">Sözlük</string>
+    <string name="nav_favorites">Favoriler</string>
+    <string name="nav_history">Geçmiş</string>
+
+    <!-- Search & Filters -->
+    <string name="search_hint">Hata kodu, kavram veya çözüm ara…</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="toggle_theme">Temayı değiştir</string>
+    <string name="recent_searches_title">Son Aramalar</string>
+    <string name="clear_all">Temizle</string>
+    <string name="clear_recent_history">Geçmişi Temizle</string>
+
+    <!-- Categories -->
+    <string name="cat_all">Tümü</string>
+    <string name="cat_runtime">Runtime</string>
+    <string name="cat_web">Web / HTTP</string>
+    <string name="cat_db">Database / SQL</string>
+    <string name="cat_network">Network</string>
+    <string name="cat_syntax">Syntax &amp; Build</string>
+    <string name="cat_android_git">Android &amp; Git</string>
+    <string name="cat_os_docker">OS &amp; Docker</string>
+
+    <!-- Counters & Empty States -->
+    <string name="result_count_format">%d kayıt listeleniyor</string>
+    <string name="empty_search_title">Eşleşen kayıt bulunamadı</string>
+    <string name="empty_search_subtitle">Farklı bir hata kodu, anahtar kelime veya kategori seçerek tekrar deneyin.</string>
+    <string name="empty_favorites_title">Henüz favori kaydınız yok</string>
+    <string name="empty_favorites_subtitle">Sık kullandığınız hata kodlarını yıldız ikonuna dokunarak buraya ekleyebilirsiniz.</string>
+    <string name="empty_history_title">Son görüntülenen kayıt yok</string>
+    <string name="empty_history_subtitle">İncelediğiniz hata açıklamaları hızlı erişim için burada listelenir.</string>
+
+    <!-- Detail BottomSheet -->
+    <string name="section_en_definition">English Technical Definition</string>
+    <string name="section_tr_root_cause">Kök Neden (Root Cause)</string>
+    <string name="section_tr_solution">Çözüm Adımları</string>
+    <string name="section_code_example">Kod Örneği</string>
+    <string name="btn_speak_en">Dinle (EN)</string>
+    <string name="btn_speaking">Dinleniyor…</string>
+    <string name="btn_copy_code">Kodu Kopyala</string>
+    <string name="btn_favorite_add">Favoriye Ekle</string>
+    <string name="btn_favorite_active">Favoride</string>
+    <string name="btn_copy">Kopyala</string>
+    <string name="btn_share">Paylaş</string>
+    <string name="cd_toggle_favorite">Favori durumunu değiştir</string>
+
+    <!-- Toasts & Feedback -->
+    <string name="toast_fav_added">Favorilere eklendi</string>
+    <string name="toast_fav_removed">Favorilerden çıkarıldı</string>
+    <string name="toast_copied">Hata bilgisi panoya kopyalandı</string>
+    <string name="toast_code_copied">Kod örneği panoya kopyalandı</string>
+    <string name="toast_tts_unavailable">İngilizce ses motoru hazırlanıyor veya cihazda desteklenmiyor</string>
+    <string name="toast_history_cleared">Geçmiş temizlendi</string>
+    <string name="share_chooser_title">Hata Çözümünü Paylaş</string>
 </resources>
