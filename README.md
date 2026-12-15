@@ -21,10 +21,10 @@ A native, offline-first bilingual (**English – Turkish**) Android reference ap
 * **100% Offline Architecture:** Powered by an embedded `assets/errors.json` dataset parsed natively with `org.json` on a background thread, requiring zero internet connection or third-party dependencies.
 
 ---
-
+~~~~
 ## Project Structure
-
-```text
+~~~~~~~~~~~~
+```text~~~~~~~
 app/src/main/
 ├── AndroidManifest.xml              # App permissions & TTS_SERVICE <queries> visibility
 ├── assets/
