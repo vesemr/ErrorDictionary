@@ -1,5 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Light Theme Palette (Slate & Technical Blue) -->
+    <color name="md_theme_light_primary">#0284C7</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#E0F2FE</color>
+    <color name="md_theme_light_onPrimaryContainer">#0C4A6E</color>
+
+    <color name="md_theme_light_secondary">#475569</color>
+    <color name="md_theme_light_onSecondary">#FFFFFF</color>
+    <color name="md_theme_light_secondaryContainer">#E2E8F0</color>
+    <color name="md_theme_light_onSecondaryContainer">#1E293B</color>
+
+    <color name="md_theme_light_tertiary">#D97706</color>
+    <color name="md_theme_light_onTertiary">#FFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer">#FEF3C7</color>
+    <color name="md_theme_light_onTertiaryContainer">#78350F</color>
+
+    <color name="md_theme_light_background">#F8FAFC</color>
+    <color name="md_theme_light_onBackground">#0F172A</color>
+    <color name="md_theme_light_surface">#FFFFFF</color>
+    <color name="md_theme_light_onSurface">#0F172A</color>
+    <color name="md_theme_light_surfaceVariant">#F1F5F9</color>
+    <color name="md_theme_light_onSurfaceVariant">#475569</color>
+    <color name="md_theme_light_outline">#CBD5E1</color>
+    <color name="md_theme_light_outlineVariant">#E2E8F0</color>
+
+    <!-- Dark Theme Palette -->
+    <color name="md_theme_dark_primary">#38BDF8</color>
+    <color name="md_theme_dark_onPrimary">#003549</color>
+    <color name="md_theme_dark_primaryContainer">#075985</color>
+    <color name="md_theme_dark_onPrimaryContainer">#E0F2FE</color>
+
+    <color name="md_theme_dark_secondary">#94A3B8</color>
+    <color name="md_theme_dark_onSecondary">#1E293B</color>
+    <color name="md_theme_dark_secondaryContainer">#334155</color>
+    <color name="md_theme_dark_onSecondaryContainer">#F1F5F9</color>
+
+    <color name="md_theme_dark_tertiary">#FBBF24</color>
+    <color name="md_theme_dark_onTertiary">#451A03</color>
+    <color name="md_theme_dark_tertiaryContainer">#78350F</color>
+    <color name="md_theme_dark_onTertiaryContainer">#FEF3C7</color>
+
+    <color name="md_theme_dark_background">#0B1120</color>
+    <color name="md_theme_dark_onBackground">#F1F5F9</color>
+    <color name="md_theme_dark_surface">#1E293B</color>
+    <color name="md_theme_dark_onSurface">#F8FAFC</color>
+    <color name="md_theme_dark_surfaceVariant">#162032</color>
+    <color name="md_theme_dark_onSurfaceVariant">#94A3B8</color>
+    <color name="md_theme_dark_outline">#475569</color>
+    <color name="md_theme_dark_outlineVariant">#334155</color>
+
+    <!-- Code Terminal Block Colors (Consistent Dark IDE Look) -->
+    <color name="code_block_bg">#0F172A</color>
+    <color name="code_block_text">#E2E8F0</color>
+    <color name="code_block_border">#334155</color>
+    <color name="favorite_gold">#F59E0B</color>
 </resources>

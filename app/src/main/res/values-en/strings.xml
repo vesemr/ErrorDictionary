@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">ErrorDictionary</string>
+    <string name="app_subtitle">Offline IT Error &amp; Technical Glossary</string>
+
+    <!-- Navigation -->
+    <string name="nav_dictionary">Dictionary</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_history">History</string>
+
+    <!-- Search & Filters -->
+    <string name="search_hint">Search error code, term, or fix…</string>
+    <string name="clear_search">Clear search</string>
+    <string name="toggle_theme">Toggle theme</string>
+    <string name="recent_searches_title">Recent Searches</string>
+    <string name="clear_all">Clear</string>
+    <string name="clear_recent_history">Clear History</string>
+
+    <!-- Categories -->
+    <string name="cat_all">All</string>
+    <string name="cat_runtime">Runtime</string>
+    <string name="cat_web">Web / HTTP</string>
+    <string name="cat_db">Database / SQL</string>
+    <string name="cat_network">Network</string>
+    <string name="cat_syntax">Syntax &amp; Build</string>
+    <string name="cat_android_git">Android &amp; Git</string>
+    <string name="cat_os_docker">OS &amp; Docker</string>
+
+    <!-- Counters & Empty States -->
+    <string name="result_count_format">%d entries listed</string>
+    <string name="empty_search_title">No matching records found</string>
+    <string name="empty_search_subtitle">Try searching with a different error code, keyword, or category.</string>
+    <string name="empty_favorites_title">No favorites yet</string>
+    <string name="empty_favorites_subtitle">Tap the star icon on any error card to save it here for quick access.</string>
+    <string name="empty_history_title">No recently viewed errors</string>
+    <string name="empty_history_subtitle">Errors you inspect will appear here automatically.</string>
+
+    <!-- Detail BottomSheet -->
+    <string name="section_en_definition">English Technical Definition</string>
+    <string name="section_tr_root_cause">Root Cause (TR)</string>
+    <string name="section_tr_solution">Resolution Steps (TR)</string>
+    <string name="section_code_example">Code Example</string>
+    <string name="btn_speak_en">Listen (EN)</string>
+    <string name="btn_speaking">Speaking…</string>
+    <string name="btn_copy_code">Copy Code</string>
+    <string name="btn_favorite_add">Favorite</string>
+    <string name="btn_favorite_active">Favorited</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_share">Share</string>
+    <string name="cd_toggle_favorite">Toggle favorite</string>
+
+    <!-- Toasts & Feedback -->
+    <string name="toast_fav_added">Added to favorites</string>
+    <string name="toast_fav_removed">Removed from favorites</string>
+    <string name="toast_copied">Error details copied to clipboard</string>
+    <string name="toast_code_copied">Code snippet copied to clipboard</string>
+    <string name="toast_tts_unavailable">English TTS engine is initializing or unsupported</string>
+    <string name="toast_history_cleared">History cleared</string>
+    <string name="share_chooser_title">Share Error Resolution</string>
+</resources>

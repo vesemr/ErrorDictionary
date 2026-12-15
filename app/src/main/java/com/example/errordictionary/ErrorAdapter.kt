@@ -1,106 +1,68 @@
-package com.example.errordictionary;
+package com.vesemr.errordictionary
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageButton
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 
-public class ErrorAdapter extends RecyclerView.Adapter<ErrorAdapter.ErrorViewHolder> {
+class ErrorAdapter(
+    private val onItemClick: (ErrorItem) -> Unit,
+    private val onFavoriteClick: (ErrorItem) -> Unit
+) : ListAdapter<ErrorItem, ErrorAdapter.ErrorViewHolder>(ErrorDiffCallback()) {
 
-    public interface OnItemClickListener {
-        void onItemClick(ErrorItem item);
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ErrorViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_error, parent, false)
+        return ErrorViewHolder(view)
     }
 
-    private final List<ErrorItem> fullList;
-    private final List<ErrorItem> filteredList;
-    private Set<String> favoriteCodes;
-    private final OnItemClickListener listener;
-    private final Locale trLocale = new Locale("tr", "TR");
-
-    public ErrorAdapter(List<ErrorItem> items, Set<String> favoriteCodes, OnItemClickListener listener) {
-        this.fullList = new ArrayList<>(items);
-        this.filteredList = new ArrayList<>(items);
-        this.favoriteCodes = new HashSet<>(favoriteCodes);
-        this.listener = listener;
+    override fun onBindViewHolder(holder: ErrorViewHolder, position: Int) {
+        holder.bind(getItem(position))
     }
 
-    @NonNull
-    @Override
-    public ErrorViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_error, parent, false);
-        return new ErrorViewHolder(view);
-    }
+    inner class ErrorViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val tvCode: TextView = itemView.findViewById(R.id.tvErrorCode)
+        private val tvCategory: TextView = itemView.findViewById(R.id.tvErrorCategory)
+        private val btnFavorite: ImageButton = itemView.findViewById(R.id.btnItemFavorite)
+        private val tvEnSummary: TextView = itemView.findViewById(R.id.tvErrorEnSummary)
 
-    @Override
-    public void onBindViewHolder(@NonNull ErrorViewHolder holder, int position) {
-        ErrorItem item = filteredList.get(position);
-        holder.tvCode.setText(item.getCode());
-        holder.tvCategory.setText(item.getCategory());
-        holder.tvEnSummary.setText(item.getEnDefinition());
+        fun bind(item: ErrorItem) {
+            tvCode.text = item.code
+            tvCategory.text = item.category
+            tvEnSummary.text = item.enDefinition
 
-        if (favoriteCodes.contains(item.getCode())) {
-            holder.tvFavBadge.setVisibility(View.VISIBLE);
-        } else {
-            holder.tvFavBadge.setVisibility(View.GONE);
-        }
-
-        holder.itemView.setOnClickListener(v -> listener.onItemClick(item));
-    }
-
-    @Override
-    public int getItemCount() {
-        return filteredList.size();
-    }
-
-    public int filter(String query, String selectedCategory, Set<String> updatedFavorites) {
-        this.favoriteCodes = new HashSet<>(updatedFavorites);
-        filteredList.clear();
-
-        String qEn = (query == null) ? "" : query.trim().toLowerCase(Locale.ENGLISH);
-        String qTr = (query == null) ? "" : query.trim().toLowerCase(trLocale);
-
-        for (ErrorItem item : fullList) {
-            boolean matchesCategory;
-            if (selectedCategory.equals("ALL")) {
-                matchesCategory = true;
-            } else if (selectedCategory.equals("FAVORITES")) {
-                matchesCategory = favoriteCodes.contains(item.getCode());
+            if (item.isFavorite) {
+                btnFavorite.setImageResource(R.drawable.ic_star_filled)
+                btnFavorite.setColorFilter(
+                    ContextCompat.getColor(itemView.context, R.color.favorite_gold)
+                )
             } else {
-                matchesCategory = item.getCategory().equalsIgnoreCase(selectedCategory);
+                btnFavorite.setImageResource(R.drawable.ic_star_outline)
+                val defaultTint = MaterialColors.getColor(
+                    itemView,
+                    com.google.android.material.R.attr.colorOnSurfaceVariant
+                )
+                btnFavorite.setColorFilter(defaultTint)
             }
 
-            boolean matchesQuery = qEn.isEmpty()
-                    || item.getCode().toLowerCase(Locale.ENGLISH).contains(qEn)
-                    || item.getEnDefinition().toLowerCase(Locale.ENGLISH).contains(qEn)
-                    || item.getCategory().toLowerCase(Locale.ENGLISH).contains(qEn)
-                    || item.getTrRootCause().toLowerCase(trLocale).contains(qTr)
-                    || item.getTrSolution().toLowerCase(trLocale).contains(qTr);
-
-            if (matchesCategory && matchesQuery) {
-                filteredList.add(item);
-            }
+            itemView.setOnClickListener { onItemClick(item) }
+            btnFavorite.setOnClickListener { onFavoriteClick(item) }
         }
-        notifyDataSetChanged();
-        return filteredList.size();
     }
 
-    static class ErrorViewHolder extends RecyclerView.ViewHolder {
-        TextView tvCode, tvCategory, tvFavBadge, tvEnSummary;
+    private class ErrorDiffCallback : DiffUtil.ItemCallback<ErrorItem>() {
+        override fun areItemsTheSame(oldItem: ErrorItem, newItem: ErrorItem): Boolean {
+            return oldItem.code == newItem.code
+        }
 
-        ErrorViewHolder(@NonNull View itemView) {
-            super(itemView);
-            tvCode = itemView.findViewById(R.id.tvErrorCode);
-            tvCategory = itemView.findViewById(R.id.tvErrorCategory);
-            tvFavBadge = itemView.findViewById(R.id.tvFavBadge);
-            tvEnSummary = itemView.findViewById(R.id.tvErrorEnSummary);
+        override fun areContentsTheSame(oldItem: ErrorItem, newItem: ErrorItem): Boolean {
+            return oldItem == newItem
         }
     }
 }
