@@ -9,7 +9,7 @@
 -keepclassmembers class * extends androidx.room.RoomDatabase {
     public <init>();
 }
--keep class com.example.errordictionary.data.local.** { *; }
+-keep class com.vesemr.errordictionary.data.local.** { *; }
 
 # ViewModel & AndroidViewModel yapıcı koruması
 -keepclassmembers class * extends androidx.lifecycle.ViewModel {

@@ -29,12 +29,12 @@ app/src/main/
 ├── AndroidManifest.xml              # App permissions & TTS_SERVICE <queries> visibility
 ├── assets/
 │   └── errors.json                  # Offline JSON dataset (114 bilingual error logs)
-├── java/com/example/errordictionary/
-│   ├── MainActivity.java            # UI controller, background loader, SearchView, filters & TTS
-│   ├── ErrorAdapter.java            # RecyclerView adapter with dual-locale search filtering
-│   ├── ErrorItem.java               # Data model (POJO) representing a single error entry
-│   ├── JsonHelper.java              # Buffered asset stream reader and org.json parser
-│   └── FavoritesHelper.java         # Persistent bookmark manager using SharedPreferences
+├── java/com/vesemr/errordictionary/
+│   ├── MainActivity.kt              # UI controller, background loader, SearchView, filters & TTS
+│   ├── ErrorAdapter.kt              # RecyclerView adapter with dual-locale search filtering
+│   ├── ErrorItem.kt                 # Data model representing a single error entry
+│   ├── JsonHelper.kt                # Buffered asset stream reader and org.json parser
+│   └── FavoritesHelper.kt           # Persistent bookmark manager using SharedPreferences
 └── res/layout/
     ├── activity_main.xml            # Main screen layout (Header, SearchView, 9 Filter Chips, List)
     ├── item_error.xml               # CardView layout for individual list items with favorite badge
