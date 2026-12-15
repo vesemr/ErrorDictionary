@@ -1,45 +1,49 @@
-package com.example.errordictionary;
+package com.vesemr.errordictionary
 
-import android.content.Context;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context
+import com.vesemr.errordictionary.data.local.ErrorEntity
+import com.vesemr.errordictionary.data.repository.ErrorRepository
+import org.json.JSONArray
+import java.nio.charset.StandardCharsets
 
-public class JsonHelper {
+object JsonHelper {
 
-    public static List<ErrorItem> loadErrorsFromAssets(Context context) {
-        List<ErrorItem> list = new ArrayList<>();
+    /**
+     * Faz 1 uyumluluk metodu: Room veritabanını başlatır, eski favorileri aktarır
+     * ve tüm hata kayıtlarını Room üzerinden döndürür.
+     */
+    @JvmStatic
+    fun loadErrorsFromAssets(context: Context): List<ErrorItem> {
+        return ErrorRepository.getInstance(context).syncAndGetAllErrorsBlocking()
+    }
+
+    fun parseErrorEntitiesFromAssets(context: Context): List<ErrorEntity> {
+        val list = mutableListOf<ErrorEntity>()
         try {
-            InputStream is = context.getAssets().open("errors.json");
-            ByteArrayOutputStream result = new ByteArrayOutputStream();
-            byte[] buffer = new byte[4096];
-            int length;
-            while ((length = is.read(buffer)) != -1) {
-                result.write(buffer, 0, length);
+            val jsonString = context.assets.open("errors.json").bufferedReader(StandardCharsets.UTF_8).use {
+                it.readText()
             }
-            is.close();
+            val jsonArray = JSONArray(jsonString)
 
-            String jsonString = result.toString(StandardCharsets.UTF_8.name());
-            JSONArray jsonArray = new JSONArray(jsonString);
+            for (i in 0 until jsonArray.length()) {
+                val obj = jsonArray.optJSONObject(i) ?: continue
+                val code = obj.optString("code", "").trim()
+                if (code.isEmpty()) continue
 
-            for (int i = 0; i < jsonArray.length(); i++) {
-                JSONObject obj = jsonArray.getJSONObject(i);
-                list.add(new ErrorItem(
-                        obj.optString("code", ""),
-                        obj.optString("category", "General"),
-                        obj.optString("en_definition", ""),
-                        obj.optString("tr_root_cause", ""),
-                        obj.optString("tr_solution", ""),
-                        obj.optString("code_example", "")
-                ));
+                list.add(
+                    ErrorEntity(
+                        code = code,
+                        category = obj.optString("category", "General").trim(),
+                        enDefinition = obj.optString("en_definition", "").trim(),
+                        trRootCause = obj.optString("tr_root_cause", "").trim(),
+                        trSolution = obj.optString("tr_solution", "").trim(),
+                        codeExample = obj.optString("code_example", "").trim()
+                    )
+                )
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
-        return list;
+        return list
     }
 }

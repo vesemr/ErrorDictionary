@@ -1,27 +1,35 @@
-package com.example.errordictionary;
+package com.vesemr.errordictionary
 
-public class ErrorItem {
-    private final String code;
-    private final String category;
-    private final String enDefinition;
-    private final String trRootCause;
-    private final String trSolution;
-    private final String codeExample;
+import com.vesemr.errordictionary.data.local.ErrorEntity
 
-    public ErrorItem(String code, String category, String enDefinition,
-                     String trRootCause, String trSolution, String codeExample) {
-        this.code = code;
-        this.category = category;
-        this.enDefinition = enDefinition;
-        this.trRootCause = trRootCause;
-        this.trSolution = trSolution;
-        this.codeExample = codeExample;
-    }
+data class ErrorItem(
+    val code: String,
+    val category: String,
+    val enDefinition: String,
+    val trRootCause: String,
+    val trSolution: String,
+    val codeExample: String,
+    val isFavorite: Boolean = false,
+    val lastViewedAt: Long = 0L
+) {
+    // Mevcut Java sınıflarıyla tam geriye dönük uyumluluk için 6 parametreli yapıcı
+    constructor(
+        code: String,
+        category: String,
+        enDefinition: String,
+        trRootCause: String,
+        trSolution: String,
+        codeExample: String
+    ) : this(code, category, enDefinition, trRootCause, trSolution, codeExample, false, 0L)
 
-    public String getCode() { return code; }
-    public String getCategory() { return category; }
-    public String getEnDefinition() { return enDefinition; }
-    public String getTrRootCause() { return trRootCause; }
-    public String getTrSolution() { return trSolution; }
-    public String getCodeExample() { return codeExample; }
+    fun toEntity(): ErrorEntity = ErrorEntity(
+        code = code,
+        category = category,
+        enDefinition = enDefinition,
+        trRootCause = trRootCause,
+        trSolution = trSolution,
+        codeExample = codeExample,
+        isFavorite = isFavorite,
+        lastViewedAt = lastViewedAt
+    )
 }
