@@ -393,8 +393,13 @@ class MainActivity : AppCompatActivity() {
         updateDetailFavoriteButton(btnToggleFav, currentFavState)
 
         btnSpeakEn.setOnClickListener {
+            val enDef = item.enDefinition.trim()
+            if (enDef.isBlank()) {
+                Toast.makeText(this, R.string.toast_tts_unavailable, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             activeSpeakButton = btnSpeakEn
-            speakEnglishText("${item.code}. ${item.enDefinition}")
+            speakEnglishText(enDef)
         }
 
         btnCopySnippet.setOnClickListener {
@@ -520,7 +525,12 @@ class MainActivity : AppCompatActivity() {
         tvTime.visibility = if (hasCustomRecording) View.VISIBLE else View.GONE
 
         btnPlayPause.setOnClickListener {
-            audioPlayer.playOrToggle(item.code, "${item.code}. ${item.enDefinition}", Locale.US)
+            val enDef = item.enDefinition.trim()
+            if (!audioPlayer.hasRecording(item.code) && enDef.isBlank()) {
+                Toast.makeText(this, R.string.toast_tts_unavailable, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            audioPlayer.playOrToggle(item.code, enDef, Locale.US)
         }
 
         btnStop.setOnClickListener { audioPlayer.stop() }
@@ -611,6 +621,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
         textToSpeech?.stop()
+        textToSpeech?.setLanguage(Locale.US)
         textToSpeech?.speak(text, TextToSpeech.QUEUE_FLUSH, null, TTS_UTTERANCE_ID)
     }
 
