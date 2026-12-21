@@ -181,6 +181,19 @@ class ErrorAudioPlayer(
         }
     }
 
+    private val explicitMapping = mapOf(
+        "arrayindexoutofboundsexception / indexoutofrangeexception" to "index_out_of_bounds_exception.m4a",
+        "classcastexception / invalidcastexception" to "class_cast_exception.m4a",
+        "arithmeticexception: / by zero" to "arithmetic_exception.m4a",
+        "foreign key constraint fails (error 1452 / 1005)" to "foreign_key_constraint_error.m4a",
+        "cors policy: no 'access-control-allow-origin'" to "cors_error.m4a",
+        "cannot find symbol / unresolved reference" to "cannot_find_symbol_error.m4a",
+        "activitynotfoundexception" to "activity_not_found_exception.m4a",
+        "anr (application not responding)" to "application_not_responding_anr.m4a",
+        "conflict (content): merge conflict in file" to "git_merge_conflict.m4a",
+        "calledfromwrongthreadexception" to "called_from_wrong_thread_exception.m4a"
+    )
+
     fun sanitizeId(rawId: String): String {
         return rawId.trim()
             .lowercase(Locale.ROOT)
@@ -188,6 +201,13 @@ class ErrorAudioPlayer(
     }
 
     fun findAssetPath(errorId: String): String? {
+        val normalizedId = errorId.trim().lowercase(Locale.ROOT)
+        val mappedFileName = explicitMapping[normalizedId]
+        if (mappedFileName != null && mappedFileName in audioFiles) {
+            Log.d(TAG, "Explicit mapping matched: ID='$errorId' -> file='$mappedFileName'")
+            return "audio/$mappedFileName"
+        }
+
         val baseName = sanitizeId(errorId)
         val matchedFile = supportedExtensions
             .map { "$baseName.$it" }
