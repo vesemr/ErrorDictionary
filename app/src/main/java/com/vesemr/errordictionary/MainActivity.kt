@@ -18,6 +18,7 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -30,6 +31,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.vesemr.errordictionary.audio.AudioSource
+import com.vesemr.errordictionary.audio.ErrorAudioPlayer
+import com.vesemr.errordictionary.audio.PlaybackState
 import com.vesemr.errordictionary.data.local.SearchHistoryEntity
 import com.vesemr.errordictionary.data.migration.LegacyDataMigrator
 import com.vesemr.errordictionary.ui.ErrorUiState
@@ -446,8 +450,108 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        val tvBadge = view.findViewById<TextView>(R.id.tvAudioBadge)
+        val seekBar = view.findViewById<SeekBar>(R.id.seekAudio)
+        val tvTime = view.findViewById<TextView>(R.id.tvAudioTime)
+        val btnPlayPause = view.findViewById<MaterialButton>(R.id.btnPlayPause)
+        val btnStop = view.findViewById<MaterialButton>(R.id.btnStopAudio)
+        val btnSpeed = view.findViewById<MaterialButton>(R.id.btnSpeed)
+
+        var isUserSeeking = false
+        var currentDurationMs = 0
+        var speedIndex = 1
+        val speeds = listOf(0.75f, 1.0f, 1.25f, 1.5f)
+
+        var audioPlayer: ErrorAudioPlayer? = null
+        audioPlayer = ErrorAudioPlayer(this) { state ->
+            val player = audioPlayer ?: return@ErrorAudioPlayer
+            when (state) {
+                PlaybackState.Idle -> {
+                    btnPlayPause.text = "Dinle"
+                    btnPlayPause.setIconResource(android.R.drawable.ic_media_play)
+                    btnStop.isEnabled = false
+                    if (!isUserSeeking && player.hasRecording(item.code)) {
+                        seekBar.progress = 0
+                        tvTime.text = "0:00 / ${formatTime(currentDurationMs)}"
+                    }
+                }
+                is PlaybackState.Loading -> {
+                    btnPlayPause.text = "Yükleniyor..."
+                    btnStop.isEnabled = true
+                    tvBadge.text = state.source.label
+                }
+                is PlaybackState.Playing -> {
+                    tvBadge.text = state.source.label
+                    btnStop.isEnabled = true
+                    if (state.source == AudioSource.RECORDING) {
+                        currentDurationMs = state.durationMs
+                        btnPlayPause.text = "Duraklat"
+                        btnPlayPause.setIconResource(android.R.drawable.ic_media_pause)
+                        if (!isUserSeeking && state.durationMs > 0) {
+                            seekBar.max = state.durationMs
+                            seekBar.progress = state.positionMs
+                        }
+                        tvTime.text = "${formatTime(state.positionMs)} / ${formatTime(state.durationMs)}"
+                    } else {
+                        btnPlayPause.text = "Durdur"
+                        btnPlayPause.setIconResource(android.R.drawable.ic_media_pause)
+                    }
+                }
+                is PlaybackState.Paused -> {
+                    currentDurationMs = state.durationMs
+                    btnPlayPause.text = "Devam Et"
+                    btnPlayPause.setIconResource(android.R.drawable.ic_media_play)
+                    btnStop.isEnabled = true
+                    tvTime.text = "${formatTime(state.positionMs)} / ${formatTime(state.durationMs)}"
+                }
+                is PlaybackState.Error -> {
+                    btnPlayPause.text = "Dinle"
+                    btnPlayPause.setIconResource(android.R.drawable.ic_media_play)
+                    btnStop.isEnabled = false
+                    Toast.makeText(this, state.message, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        val hasCustomRecording = audioPlayer.hasRecording(item.code)
+        tvBadge.text = if (hasCustomRecording) AudioSource.RECORDING.label else AudioSource.TTS.label
+
+        seekBar.visibility = if (hasCustomRecording) View.VISIBLE else View.GONE
+        tvTime.visibility = if (hasCustomRecording) View.VISIBLE else View.GONE
+
+        btnPlayPause.setOnClickListener {
+            audioPlayer.playOrToggle(item.code, "${item.code}. ${item.enDefinition}", Locale.US)
+        }
+
+        btnStop.setOnClickListener { audioPlayer.stop() }
+
+        btnSpeed.setOnClickListener {
+            speedIndex = (speedIndex + 1) % speeds.size
+            val nextSpeed = speeds[speedIndex]
+            btnSpeed.text = "${nextSpeed}x"
+            audioPlayer.setSpeed(nextSpeed)
+        }
+
+        seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(bar: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (fromUser && hasCustomRecording) {
+                    tvTime.text = "${formatTime(progress)} / ${formatTime(currentDurationMs)}"
+                }
+            }
+            override fun onStartTrackingTouch(bar: SeekBar?) {
+                isUserSeeking = true
+            }
+            override fun onStopTrackingTouch(bar: SeekBar?) {
+                isUserSeeking = false
+                if (hasCustomRecording) {
+                    bar?.let { audioPlayer.seekTo(it.progress) }
+                }
+            }
+        })
+
         dialog.setOnDismissListener {
             stopTts()
+            audioPlayer.release()
             activeSpeakButton = null
         }
 
@@ -469,6 +573,11 @@ class MainActivity : AppCompatActivity() {
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
         clipboard?.setPrimaryClip(ClipData.newPlainText(label, text))
         Toast.makeText(this, toastResId, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun formatTime(ms: Int): String {
+        val totalSeconds = (ms / 1000).coerceAtLeast(0)
+        return "%d:%02d".format(Locale.ROOT, totalSeconds / 60, totalSeconds % 60)
     }
 
     private fun initTextToSpeech() {

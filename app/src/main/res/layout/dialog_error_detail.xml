@@ -114,6 +114,9 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Audio Player Card -->
+            <include layout="@layout/layout_audio_card" />
+
             <!-- Turkish Root Cause Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -151,6 +154,9 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Audio Player Card -->
+            <include layout="@layout/layout_audio_card" />
+
             <!-- Turkish Solution Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -187,6 +193,9 @@
                         tools:text="• Nesneyi kullanmadan önce başlatın." />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Audio Player Card -->
+            <include layout="@layout/layout_audio_card" />
 
             <!-- Code Example Terminal Card -->
             <com.google.android.material.card.MaterialCardView
@@ -252,6 +261,9 @@
                     </HorizontalScrollView>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Audio Player Card -->
+            <include layout="@layout/layout_audio_card" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

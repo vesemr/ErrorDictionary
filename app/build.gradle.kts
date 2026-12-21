@@ -4,6 +4,12 @@ plugins {
 }
 
 android {
+    // ... mevcut ayarların (compileSdk, defaultConfig, buildTypes vs.) burada kalsın
+
+    androidResources {
+        noCompress += listOf("mp3", "m4a")
+    }
+
     namespace = "com.vesemr.errordictionary"
     compileSdk {
         version = release(37)
